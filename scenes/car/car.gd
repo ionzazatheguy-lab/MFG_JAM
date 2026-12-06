@@ -2,13 +2,16 @@ extends CharacterBody2D
 
 @onready var drift_right: GPUParticles2D = $drift_right
 @onready var drift_left: GPUParticles2D = $drift_left
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 
 @export var stats:CarStats
 
 var current_hearts:int
 
+var was_drifting = false
 var is_drifting := false
+var just_started_drifting:bool
 var drift_dir := 0.0       # -1 = left, 1 = right
 var drift_time := 0.0
 var boost_timer := 0.0
@@ -48,6 +51,18 @@ func _physics_process(delta: float) -> void:
 	var lateral_velocity := drift(forward_dir, delta)
 	
 	move_and_slide()
+	
+	
+	if is_drifting and not was_drifting:
+		just_started_drifting = true
+	else:
+		just_started_drifting = false
+		audio_stream_player_2d.playing = false
+	
+	if just_started_drifting and not audio_stream_player_2d.playing :
+		audio_stream_player_2d.play()
+		
+	
 	drift_particles(is_drifting, lateral_velocity)
 
 

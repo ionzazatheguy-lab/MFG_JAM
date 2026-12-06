@@ -60,4 +60,4 @@ brake={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-environment/defaults/default_clear_color=Color(0.84397954, 0.6976878, 0.17522374, 1)
+environment/defaults/default_clear_color=Color(0.8365822, 0.6614534, 0.6718919, 1)
