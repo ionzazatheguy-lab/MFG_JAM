@@ -1,14 +1,28 @@
 [gd_scene format=3 uid="uid://lxcscxmmhmce"]
 
 [ext_resource type="PackedScene" uid="uid://b5il1opmjhout" path="res://scenes/car/car.tscn" id="2_q4dxi"]
+[ext_resource type="Resource" uid="uid://dmoi6ic6cyij1" path="res://resources/car_stats/base_stats.tres" id="2_ud523"]
+[ext_resource type="Texture2D" uid="uid://cg1jr00vdlpc2" path="res://icon.svg" id="3_ud523"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ytjxm"]
+size = Vector2(177, 121)
 
 [node name="Node2D" type="Node2D" unique_id=2074298810]
 
 [node name="car" parent="." unique_id=827617696 instance=ExtResource("2_q4dxi")]
-max_speed = 1500.0
-friction = 275.0
-drift_grip = 0.25
+stats = ExtResource("2_ud523")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=181587679]
 position = Vector2(678, 350)
 zoom = Vector2(0.56, 0.56)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=384428114]
+position = Vector2(371, 202)
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=945613292]
+shape = SubResource("RectangleShape2D_ytjxm")
+
+[node name="Icon" type="Sprite2D" parent="RigidBody2D" unique_id=61219438]
+position = Vector2(-25, 2)
+texture = ExtResource("3_ud523")

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CarStats" format=3 uid="uid://dmoi6ic6cyij1"]
+
+[ext_resource type="Script" uid="uid://doxws2uw2w83u" path="res://scenes/car/car_stats.gd" id="1_0vxt2"]
+
+[resource]
+script = ExtResource("1_0vxt2")
+max_speed = 1500.0
+friction = 350.0
+metadata/_custom_type_script = "uid://doxws2uw2w83u"
