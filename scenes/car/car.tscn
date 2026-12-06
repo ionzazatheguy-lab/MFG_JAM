@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://b5il1opmjhout"]
+
+[ext_resource type="Script" uid="uid://c8qog0dmwah7i" path="res://scenes/car/car.gd" id="1_yhfra"]
+[ext_resource type="Texture2D" uid="uid://cg1jr00vdlpc2" path="res://icon.svg" id="1_yr3gr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_54q7f"]
+size = Vector2(100, 63)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_54q7f"]
+particle_flag_disable_z = true
+direction = Vector3(-1, 0, 0)
+spread = 25.0
+initial_velocity_min = 30.0
+initial_velocity_max = 80.0
+gravity = Vector3(0, 0, 0)
+scale_min = 5.0
+scale_max = 10.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=827617696]
+script = ExtResource("1_yhfra")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1743232005]
+position = Vector2(-62, 1)
+rotation = 1.5707964
+scale = Vector2(0.4861589, 0.77801156)
+texture = ExtResource("1_yr3gr")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=666643939]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-15.000011, 1)
+rotation = 1.5707964
+scale = Vector2(0.5703125, 0.17684671)
+texture = ExtResource("1_yr3gr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=404560067]
+position = Vector2(-61, 1.5)
+shape = SubResource("RectangleShape2D_54q7f")
+
+[node name="drift_right" type="GPUParticles2D" parent="." unique_id=66282573]
+position = Vector2(-112, 31)
+emitting = false
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_54q7f")
+
+[node name="drift_left" type="GPUParticles2D" parent="." unique_id=1226994988]
+position = Vector2(-110, -32)
+emitting = false
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_54q7f")

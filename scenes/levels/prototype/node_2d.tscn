@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://lxcscxmmhmce"]
+
+[ext_resource type="PackedScene" uid="uid://b5il1opmjhout" path="res://scenes/car/car.tscn" id="2_q4dxi"]
+
+[node name="Node2D" type="Node2D" unique_id=2074298810]
+
+[node name="car" parent="." unique_id=827617696 instance=ExtResource("2_q4dxi")]
+max_speed = 1500.0
+friction = 275.0
+drift_grip = 0.25
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=181587679]
+position = Vector2(678, 350)
+zoom = Vector2(0.56, 0.56)
