@@ -49,8 +49,11 @@ func _physics_process(delta: float) -> void:
 
 	#lateral Grip (Drift)
 	var lateral_velocity := drift(forward_dir, delta)
-	
+	var pre_velocity = velocity          
 	move_and_slide()
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i) #gett normal gives direction for collisions
+		velocity = pre_velocity.bounce(collision.get_normal()) * stats.bounciness
 	
 	
 	if is_drifting and not was_drifting:

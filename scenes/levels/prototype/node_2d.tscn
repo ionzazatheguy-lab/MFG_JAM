@@ -3,9 +3,15 @@
 [ext_resource type="PackedScene" uid="uid://b5il1opmjhout" path="res://scenes/car/car.tscn" id="2_q4dxi"]
 [ext_resource type="Resource" uid="uid://dmoi6ic6cyij1" path="res://resources/car_stats/base_stats.tres" id="2_ud523"]
 [ext_resource type="Texture2D" uid="uid://cg1jr00vdlpc2" path="res://icon.svg" id="3_ud523"]
+[ext_resource type="PackedScene" uid="uid://dg0ugw7vw4wu" path="res://scenes/ui/ui.tscn" id="4_cbwph"]
+[ext_resource type="PackedScene" uid="uid://dgoeauj5wa8pd" path="res://scenes/level_changer/level_changer.tscn" id="5_mitgx"]
+[ext_resource type="PackedScene" uid="uid://bw5vofo1g1a7n" path="res://scenes/levels/prototype/proto2.tscn" id="6_mitgx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ytjxm"]
 size = Vector2(177, 121)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_54q7f"]
+size = Vector2(124, 123)
 
 [node name="Node2D" type="Node2D" unique_id=2074298810]
 
@@ -16,13 +22,27 @@ stats = ExtResource("2_ud523")
 position = Vector2(678, 350)
 zoom = Vector2(0.56, 0.56)
 
-[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=384428114]
+[node name="RigidBody2D" type="StaticBody2D" parent="." unique_id=1881400554]
 position = Vector2(371, 202)
-gravity_scale = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=945613292]
 shape = SubResource("RectangleShape2D_ytjxm")
 
 [node name="Icon" type="Sprite2D" parent="RigidBody2D" unique_id=61219438]
-position = Vector2(-25, 2)
+position = Vector2(0.5, 2)
+scale = Vector2(1.3984375, 1)
+texture = ExtResource("3_ud523")
+
+[node name="ui" parent="." unique_id=1772461738 instance=ExtResource("4_cbwph")]
+
+[node name="level_changer" parent="." unique_id=1015946482 node_paths=PackedStringArray("ui_node") instance=ExtResource("5_mitgx")]
+position = Vector2(1016, -244)
+level = ExtResource("6_mitgx")
+ui_node = NodePath("../ui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="level_changer" unique_id=216278485]
+position = Vector2(1, -0.5)
+shape = SubResource("RectangleShape2D_54q7f")
+
+[node name="Icon" type="Sprite2D" parent="level_changer" unique_id=378702317]
 texture = ExtResource("3_ud523")

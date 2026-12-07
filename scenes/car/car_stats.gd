@@ -9,6 +9,7 @@ extends Resource
 @export var turn_speed: float = 3.8
 @export var overspeed_decel: float = 1500.0   # how fast speed falls back to the current limit
 @export var break_power:float = 0.6
+@export var bounciness := 0.6
 
 @export_group("Drifting")
 

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dgoeauj5wa8pd"]
+
+[ext_resource type="Script" uid="uid://yjt1yjvad3on" path="res://scenes/level_changer/level_changer.gd" id="1_ibxjd"]
+
+[node name="level_changer" type="Area2D" unique_id=1015946482]
+script = ExtResource("1_ibxjd")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

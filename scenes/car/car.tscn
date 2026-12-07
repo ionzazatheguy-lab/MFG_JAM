@@ -34,7 +34,7 @@ amount = 45
 process_material = SubResource("ParticleProcessMaterial_54q7f")
 
 [node name="car_sprite" type="Sprite2D" parent="." unique_id=613189672]
-rotation = -1.5707964
+rotation = 1.5707964
 scale = Vector2(0.75145, 1)
 texture = ExtResource("2_yhfra")
 

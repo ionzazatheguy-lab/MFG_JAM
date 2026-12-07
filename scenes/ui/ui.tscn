@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://dg0ugw7vw4wu"]
+
+[ext_resource type="Script" uid="uid://byl4mmm2nu35c" path="res://scenes/ui/ui.gd" id="1_f5cxw"]
+[ext_resource type="Shader" uid="uid://ovrd5ydp8p0q" path="res://Assets/transition/transition.gdshader" id="2_aac20"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_mbmg4"]
+frequency = 0.0934
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rxe2q"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_mbmg4")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_5t6hs"]
+frequency = 0.0001
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lwa7h"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_5t6hs")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_54q7f"]
+shader = ExtResource("2_aac20")
+shader_parameter/base_color = Color(0.5831226, 0.26508382, 0.72636306, 1)
+shader_parameter/node_resolution = Vector2(1920, 1080)
+shader_parameter/factor = 0.0
+shader_parameter/width = 0.05
+shader_parameter/gradient_texture = SubResource("NoiseTexture2D_rxe2q")
+shader_parameter/gradient_fixed = true
+shader_parameter/shape_texture = SubResource("NoiseTexture2D_lwa7h")
+shader_parameter/shape_tiling = 32.0
+shader_parameter/shape_rotation = 0.0
+shader_parameter/shape_scroll = Vector2(0.935, 0)
+shader_parameter/shape_feathering = 0.0
+shader_parameter/shape_treshold = 1.0
+
+[sub_resource type="Animation" id="Animation_f5cxw"]
+length = 0.93333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/factor")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_aac20"]
+resource_name = "transition_in"
+length = 1.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/factor")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.999999977648, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_g5kmx"]
+resource_name = "transition_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/factor")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.99),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0dwhk"]
+_data = {
+&"RESET": SubResource("Animation_f5cxw"),
+&"transition_in": SubResource("Animation_aac20"),
+&"transition_out": SubResource("Animation_g5kmx")
+}
+
+[node name="ui" type="CanvasLayer" unique_id=1772461738]
+script = ExtResource("1_f5cxw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1208373574]
+z_index = 100
+material = SubResource("ShaderMaterial_54q7f")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=746282944]
+libraries/ = SubResource("AnimationLibrary_0dwhk")
