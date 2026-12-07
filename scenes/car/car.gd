@@ -2,10 +2,15 @@ extends CharacterBody2D
 
 @onready var drift_right: GPUParticles2D = $drift_right
 @onready var drift_left: GPUParticles2D = $drift_left
-@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $drift
+@onready var death: AudioStreamPlayer2D = $death
+@onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
+
+
 
 
 @export var stats:CarStats
+@onready var car_sprite: Sprite2D = $car_sprite
 
 var current_hearts:int
 
@@ -19,7 +24,16 @@ var boost_timer := 0.0
 var _hold_dir := 0.0
 var _hold_time := 0.0
 
+var base_max_speed: float
+var base_friction: float
+
+signal died
+
 func _ready() -> void:
+	stats = stats.duplicate()
+	base_max_speed = stats.max_speed
+	base_friction = stats.friction	
+	
 	current_hearts = stats.max_hearts
 	drift_left.process_material = drift_left.process_material.duplicate()
 	drift_right.process_material = drift_right.process_material.duplicate()
@@ -126,11 +140,9 @@ func limit(boosting , delta):
 		speed_limit *= stats.boost_max_speed_mult
 	elif is_drifting:
 		speed_limit *= stats.drift_speed_mult
-		if velocity.length() > speed_limit:
-			if boosting:
-				velocity = velocity.limit_length(speed_limit)
-			else:
-				velocity = velocity.move_toward(velocity.normalized() * speed_limit, stats.overspeed_decel * delta)
+
+	if velocity.length() > speed_limit:
+		velocity = velocity.move_toward(velocity.normalized() * speed_limit, stats.overspeed_decel * delta)
 		
 func drift(forward_dir: Vector2, delta: float) -> Vector2:
 	var forward_velocity := forward_dir * velocity.dot(forward_dir)
@@ -151,6 +163,14 @@ func _end_drift(give_boost: bool) -> void:
 	_hold_dir = 0.0
 	_hold_time = 0.0
 
+func apply_boost(time: float, boost:= 0.0) -> void:
+	boost_timer = maxf(boost_timer, time)  # so that existing boost dont get smol
+	velocity += Vector2.RIGHT.rotated(rotation) * boost
+
+func set_state(new_max_speed: float, new_friction: float) -> void:#be careful and use mxf it a bitch
+	stats.max_speed = maxf(new_max_speed, 0.0)
+	stats.friction = maxf(new_friction, 0.0)
+	velocity = velocity.limit_length(stats.max_speed)
 
 func drift_particles(drifting: bool, lateral_velocity: Vector2) -> void:
 #	big brain shi guys	
@@ -167,6 +187,29 @@ func add_hearts(amount:int):
 	current_hearts += amount
 
 func subtract_hearts(amount:int):
-	current_hearts -= amount
+	if current_hearts != 0 :
+		current_hearts -= amount
+		return false
+	else:
+		return true
+	
+func die():
+	
+	car_sprite.queue_free()
+	Engine.time_scale = 0.2
+	death.play()
+	gpu_particles_2d.emitting = true
+	
+func change_stats(def_stats:CarStats):
+	stats = def_stats
+	
+
+
+
 	
 	
+
+
+func _on_gpu_particles_2d_finished() -> void:
+	Engine.time_scale = 1
+	died.emit()

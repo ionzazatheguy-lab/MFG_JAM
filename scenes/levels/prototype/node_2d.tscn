@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://lxcscxmmhmce"]
 
+[ext_resource type="PackedScene" uid="uid://0wsdo0i6ix2b" path="res://scenes/kill zone/killzone.tscn" id="1_en63r"]
 [ext_resource type="PackedScene" uid="uid://b5il1opmjhout" path="res://scenes/car/car.tscn" id="2_q4dxi"]
 [ext_resource type="Resource" uid="uid://dmoi6ic6cyij1" path="res://resources/car_stats/base_stats.tres" id="2_ud523"]
 [ext_resource type="Texture2D" uid="uid://cg1jr00vdlpc2" path="res://icon.svg" id="3_ud523"]
 [ext_resource type="PackedScene" uid="uid://dg0ugw7vw4wu" path="res://scenes/ui/ui.tscn" id="4_cbwph"]
 [ext_resource type="PackedScene" uid="uid://dgoeauj5wa8pd" path="res://scenes/level_changer/level_changer.tscn" id="5_mitgx"]
 [ext_resource type="PackedScene" uid="uid://bw5vofo1g1a7n" path="res://scenes/levels/prototype/proto2.tscn" id="6_mitgx"]
+[ext_resource type="PackedScene" uid="uid://c7os8pm0krte3" path="res://scenes/upgrade_area/upgrade_area.tscn" id="7_2u50n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1nbkr"]
+size = Vector2(136, 132)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ytjxm"]
 size = Vector2(177, 121)
@@ -15,7 +20,18 @@ size = Vector2(124, 123)
 
 [node name="Node2D" type="Node2D" unique_id=2074298810]
 
+[node name="killzone" parent="." unique_id=872733444 instance=ExtResource("1_en63r")]
+position = Vector2(-336, 765)
+
+[node name="Icon" type="Sprite2D" parent="killzone" unique_id=1317047435]
+texture = ExtResource("3_ud523")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=797020446]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_1nbkr")
+
 [node name="car" parent="." unique_id=827617696 instance=ExtResource("2_q4dxi")]
+z_index = 10
 stats = ExtResource("2_ud523")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=181587679]
@@ -33,8 +49,6 @@ position = Vector2(0.5, 2)
 scale = Vector2(1.3984375, 1)
 texture = ExtResource("3_ud523")
 
-[node name="ui" parent="." unique_id=1772461738 instance=ExtResource("4_cbwph")]
-
 [node name="level_changer" parent="." unique_id=1015946482 node_paths=PackedStringArray("ui_node") instance=ExtResource("5_mitgx")]
 position = Vector2(1016, -244)
 level = ExtResource("6_mitgx")
@@ -46,3 +60,11 @@ shape = SubResource("RectangleShape2D_54q7f")
 
 [node name="Icon" type="Sprite2D" parent="level_changer" unique_id=378702317]
 texture = ExtResource("3_ud523")
+
+[node name="upgrade_area" parent="." unique_id=239713562 instance=ExtResource("7_2u50n")]
+position = Vector2(1133, 315)
+speed_upgrade = -1000.0
+
+[node name="ui" parent="." unique_id=1772461738 instance=ExtResource("4_cbwph")]
+
+[connection signal="died" from="car" to="killzone" method="_on_car_died"]

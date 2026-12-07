@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c8qog0dmwah7i" path="res://scenes/car/car.gd" id="1_yhfra"]
 [ext_resource type="Texture2D" uid="uid://1i6h88jtxf7q" path="res://Assets/car/Yellow car.png" id="2_yhfra"]
 [ext_resource type="AudioStream" uid="uid://6fub66bn714o" path="res://Assets/car/sound.wav" id="3_rytg7"]
+[ext_resource type="AudioStream" uid="uid://cxjk5kmh4ekku" path="res://Assets/car/death2.wav" id="4_x7uf8"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_54q7f"]
 particle_flag_disable_z = true
@@ -17,6 +18,29 @@ scale_max = 15.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_54q7f"]
 radius = 73.0
 height = 336.0
+
+[sub_resource type="Gradient" id="Gradient_1l42c"]
+interpolation_color_space = 1
+offsets = PackedFloat32Array(0.09016393, 0.36065573, 0.6639344)
+colors = PackedColorArray(0.76438314, 0, 0.1076022, 1, 1, 1, 1, 1, 0.85817516, 0.62610394, 1.92523e-06, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_x7uf8"]
+gradient = SubResource("Gradient_1l42c")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ytjxm"]
+particle_flag_disable_z = true
+angle_min = -720.0
+angle_max = 720.0
+spread = 125.471
+flatness = 0.035
+initial_velocity_min = 830.76996
+initial_velocity_max = 984.62
+angular_velocity_min = 66.459984
+angular_velocity_max = 66.459984
+gravity = Vector3(0, 0, 0)
+scale_min = 10.0
+scale_max = 20.0
+color_initial_ramp = SubResource("GradientTexture1D_x7uf8")
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=827617696 groups=["car"]]
 script = ExtResource("1_yhfra")
@@ -43,5 +67,19 @@ position = Vector2(16, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_54q7f")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1897801520]
+[node name="drift" type="AudioStreamPlayer2D" parent="." unique_id=1897801520]
 stream = ExtResource("3_rytg7")
+
+[node name="death" type="AudioStreamPlayer2D" parent="." unique_id=557246259]
+stream = ExtResource("4_x7uf8")
+bus = &"sfx"
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=171400903]
+scale = Vector2(-1.5199995, 1)
+emitting = false
+amount = 100
+lifetime = 0.13
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_ytjxm")
+
+[connection signal="finished" from="GPUParticles2D" to="." method="_on_gpu_particles_2d_finished"]
