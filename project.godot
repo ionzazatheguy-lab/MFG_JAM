@@ -15,6 +15,10 @@ run/main_scene="uid://lxcscxmmhmce"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Autoload="*uid://q281jusdecuc"
+
 [display]
 
 window/size/viewport_width=1920
@@ -60,5 +64,6 @@ common/physics_interpolation=true
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 environment/defaults/default_clear_color=Color(0.8365822, 0.6614534, 0.6718919, 1)

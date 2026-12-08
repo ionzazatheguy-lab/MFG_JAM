@@ -12,7 +12,9 @@ extends CharacterBody2D
 @export var stats:CarStats
 @onready var car_sprite: Sprite2D = $car_sprite
 
-var current_hearts:int
+var current_hearts: int:# keeps sync
+	get: return Autoload.current_hearts
+	set(value): Autoload.current_hearts = value
 
 var was_drifting = false
 var is_drifting := false
@@ -33,8 +35,14 @@ func _ready() -> void:
 	stats = stats.duplicate()
 	base_max_speed = stats.max_speed
 	base_friction = stats.friction	
+	#if Autoload.current_hearts == -1:
+		#Autoload.current_hearts = stats.max_hearts
+	#current_hearts = Autoload.current_hearts
+	if Autoload.max_hearts == -1:
+		Autoload.max_hearts = stats.max_hearts
+		Autoload.current_hearts = stats.max_hearts
 	
-	current_hearts = stats.max_hearts
+	
 	drift_left.process_material = drift_left.process_material.duplicate()
 	drift_right.process_material = drift_right.process_material.duplicate()
 
@@ -182,17 +190,12 @@ func drift_particles(drifting: bool, lateral_velocity: Vector2) -> void:
 	(drift_left.process_material as ParticleProcessMaterial).color = col
 	(drift_right.process_material as ParticleProcessMaterial).color = col
 
-func add_hearts(amount:int):
-	
-	current_hearts += amount
+func add_hearts(amount: int):
+	current_hearts = mini(current_hearts + amount, Autoload.max_hearts)
 
-func subtract_hearts(amount:int):
-	if current_hearts != 0 :
-		current_hearts -= amount
-		return false
-	else:
-		return true
-	
+func subtract_hearts(amount: int) -> bool:
+	current_hearts = maxi(current_hearts - amount, 0)
+	return current_hearts <= 0
 func die():
 	
 	car_sprite.queue_free()

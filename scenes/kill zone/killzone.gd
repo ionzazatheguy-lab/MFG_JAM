@@ -8,13 +8,15 @@ extends Area2D
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("car"):
 		
-		
-		var has_died = body.subtract_hearts(heart_deduction)
-		
-		if has_died:# cimplete death
-			pass
-		else:
+		var out_of_hearts: bool = body.subtract_hearts(heart_deduction)
+		if out_of_hearts:
+			Autoload.reset_hearts() #
 			body.die()
+			
+			
+		else:
+			
+			body.die() 
 			
 
 
