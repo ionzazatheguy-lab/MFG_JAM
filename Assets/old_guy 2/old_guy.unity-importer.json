@@ -1,0 +1,237 @@
+{
+  "generator": "ToolBuddy Texture Packer",
+  "format": "unity-spritesheet",
+  "textureImporter": {
+    "textureType": "Sprite (2D and UI)",
+    "spriteMode": "Multiple",
+    "alphaIsTransparency": true
+  },
+  "sheets": [
+    {
+      "image": "old_guy-1.png",
+      "size": {
+        "width": 1722,
+        "height": 782
+      },
+      "sprites": [
+        {
+          "name": "Untitled123_20261208170714-1",
+          "rect": {
+            "x": 2,
+            "y": 2,
+            "width": 426,
+            "height": 387
+          },
+          "alignment": "Center",
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "border": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "rotated": false,
+          "originalSize": {
+            "width": 640,
+            "height": 640
+          },
+          "trimmedRect": {
+            "x": 136,
+            "y": 121,
+            "width": 426,
+            "height": 387
+          }
+        },
+        {
+          "name": "Untitled123_20261208170714",
+          "rect": {
+            "x": 432,
+            "y": 2,
+            "width": 426,
+            "height": 387
+          },
+          "alignment": "Center",
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "border": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "rotated": false,
+          "originalSize": {
+            "width": 640,
+            "height": 640
+          },
+          "trimmedRect": {
+            "x": 136,
+            "y": 121,
+            "width": 426,
+            "height": 387
+          }
+        },
+        {
+          "name": "Untitled123_20261208170721",
+          "rect": {
+            "x": 862,
+            "y": 2,
+            "width": 428,
+            "height": 387
+          },
+          "alignment": "Center",
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "border": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "rotated": false,
+          "originalSize": {
+            "width": 640,
+            "height": 640
+          },
+          "trimmedRect": {
+            "x": 135,
+            "y": 121,
+            "width": 428,
+            "height": 387
+          }
+        },
+        {
+          "name": "Untitled123_20261208170725",
+          "rect": {
+            "x": 1294,
+            "y": 2,
+            "width": 426,
+            "height": 387
+          },
+          "alignment": "Center",
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "border": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "rotated": false,
+          "originalSize": {
+            "width": 640,
+            "height": 640
+          },
+          "trimmedRect": {
+            "x": 136,
+            "y": 121,
+            "width": 426,
+            "height": 387
+          }
+        },
+        {
+          "name": "Untitled123_20261208170728",
+          "rect": {
+            "x": 2,
+            "y": 393,
+            "width": 428,
+            "height": 387
+          },
+          "alignment": "Center",
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "border": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "rotated": false,
+          "originalSize": {
+            "width": 640,
+            "height": 640
+          },
+          "trimmedRect": {
+            "x": 136,
+            "y": 121,
+            "width": 428,
+            "height": 387
+          }
+        },
+        {
+          "name": "Untitled123_20261208170731",
+          "rect": {
+            "x": 434,
+            "y": 393,
+            "width": 427,
+            "height": 387
+          },
+          "alignment": "Center",
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "border": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "rotated": false,
+          "originalSize": {
+            "width": 640,
+            "height": 640
+          },
+          "trimmedRect": {
+            "x": 136,
+            "y": 121,
+            "width": 427,
+            "height": 387
+          }
+        },
+        {
+          "name": "Untitled123_20261208170734",
+          "rect": {
+            "x": 865,
+            "y": 393,
+            "width": 429,
+            "height": 387
+          },
+          "alignment": "Center",
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "border": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "rotated": false,
+          "originalSize": {
+            "width": 640,
+            "height": 640
+          },
+          "trimmedRect": {
+            "x": 136,
+            "y": 121,
+            "width": 429,
+            "height": 387
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://b5il1opmjhout"]
 
 [ext_resource type="Script" uid="uid://c8qog0dmwah7i" path="res://scenes/car/car.gd" id="1_yhfra"]
-[ext_resource type="Texture2D" uid="uid://1i6h88jtxf7q" path="res://Assets/car/Yellow car.png" id="2_yhfra"]
+[ext_resource type="Resource" uid="uid://dmoi6ic6cyij1" path="res://resources/car_stats/base_stats.tres" id="2_tcn38"]
+[ext_resource type="Texture2D" uid="uid://bft8jjgoskp7j" path="res://Assets/old_guy 2/old_guy-1.png" id="2_x7uf8"]
 [ext_resource type="AudioStream" uid="uid://6fub66bn714o" path="res://Assets/car/sound.wav" id="3_rytg7"]
 [ext_resource type="AudioStream" uid="uid://cxjk5kmh4ekku" path="res://Assets/car/death2.wav" id="4_x7uf8"]
 
@@ -15,8 +16,65 @@ gravity = Vector3(0, 0, 0)
 scale_min = 5.0
 scale_max = 15.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_tcn38"]
+atlas = ExtResource("2_x7uf8")
+region = Rect2(0, 0, 430, 391)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3ski"]
+atlas = ExtResource("2_x7uf8")
+region = Rect2(430, 0, 430, 391)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0012"]
+atlas = ExtResource("2_x7uf8")
+region = Rect2(860, 0, 430, 391)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s371w"]
+atlas = ExtResource("2_x7uf8")
+region = Rect2(1290, 0, 430, 391)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xs4xl"]
+atlas = ExtResource("2_x7uf8")
+region = Rect2(0, 391, 430, 391)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmhln"]
+atlas = ExtResource("2_x7uf8")
+region = Rect2(430, 391, 430, 391)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_duf8q"]
+atlas = ExtResource("2_x7uf8")
+region = Rect2(860, 391, 430, 391)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ytjxm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tcn38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3ski")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0012")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s371w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xs4xl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dmhln")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_duf8q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 15.0
+}]
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_54q7f"]
-radius = 73.0
+radius = 87.0
 height = 336.0
 
 [sub_resource type="Gradient" id="Gradient_1l42c"]
@@ -42,28 +100,32 @@ scale_min = 10.0
 scale_max = 20.0
 color_initial_ramp = SubResource("GradientTexture1D_x7uf8")
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=827617696 groups=["car"]]
+[node name="car" type="CharacterBody2D" unique_id=827617696 groups=["car"]]
+z_index = 20
+scale = Vector2(0.35, 0.35)
 script = ExtResource("1_yhfra")
+stats = ExtResource("2_tcn38")
 
 [node name="drift_right" type="GPUParticles2D" parent="." unique_id=66282573]
-position = Vector2(-153, 66)
+position = Vector2(-108, 80)
 emitting = false
 amount = 45
 process_material = SubResource("ParticleProcessMaterial_54q7f")
 
 [node name="drift_left" type="GPUParticles2D" parent="." unique_id=1226994988]
-position = Vector2(-151, -72)
+position = Vector2(-120, -133)
 emitting = false
 amount = 45
 process_material = SubResource("ParticleProcessMaterial_54q7f")
 
-[node name="car_sprite" type="Sprite2D" parent="." unique_id=613189672]
+[node name="car_sprite" type="AnimatedSprite2D" parent="." unique_id=1700067238]
 rotation = 1.5707964
 scale = Vector2(0.75145, 1)
-texture = ExtResource("2_yhfra")
+sprite_frames = SubResource("SpriteFrames_ytjxm")
+frame_progress = 0.10291115
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=404560067]
-position = Vector2(16, 0)
+position = Vector2(12, -22)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_54q7f")
 

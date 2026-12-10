@@ -5,12 +5,13 @@ extends CharacterBody2D
 @onready var audio_stream_player_2d: AudioStreamPlayer2D = $drift
 @onready var death: AudioStreamPlayer2D = $death
 @onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
+@onready var car_sprite: AnimatedSprite2D = $car_sprite
 
 
 
 
 @export var stats:CarStats
-@onready var car_sprite: Sprite2D = $car_sprite
+
 
 var current_hearts: int:# keeps sync
 	get: return Autoload.current_hearts
@@ -29,6 +30,7 @@ var _hold_time := 0.0
 var base_max_speed: float
 var base_friction: float
 
+var is_dead := false
 signal died
 
 func _ready() -> void:
@@ -55,7 +57,7 @@ func _physics_process(delta: float) -> void:
 	
 	
 	
-	_update_drift_state(throttle, steer_input, delta)
+	update_drift_state(throttle, steer_input, delta)
 
 	var forward_dir := Vector2.RIGHT.rotated(rotation)
 	var boosting := boost_timer > 0.0
@@ -89,9 +91,9 @@ func _physics_process(delta: float) -> void:
 		
 	
 	drift_particles(is_drifting, lateral_velocity)
+	update_animation()
 
-
-func _update_drift_state(throttle: float, steer_input: float, delta: float) -> void:
+func update_drift_state(throttle: float, steer_input: float, delta: float) -> void:
 	var speed := velocity.length()
 
 	if is_drifting:
@@ -99,7 +101,7 @@ func _update_drift_state(throttle: float, steer_input: float, delta: float) -> v
 		var released := steer_input * drift_dir < 0.1   # stopped turning, or steered the other way
 		var too_slow := speed < stats.drift_min_speed * 0.6   #  lake hit a wall
 		if released or too_slow:
-			# Only reward a clean release but not a crash
+			# Only reward a clean release but no a crash
 			_end_drift(released and not too_slow)
 		return
 
@@ -197,7 +199,10 @@ func subtract_hearts(amount: int) -> bool:
 	current_hearts = maxi(current_hearts - amount, 0)
 	return current_hearts <= 0
 func die():
-	
+	#if car_sprite:\
+	if is_dead:
+		return
+	is_dead = true
 	car_sprite.queue_free()
 	Engine.time_scale = 0.2
 	death.play()
@@ -209,7 +214,18 @@ func change_stats(def_stats:CarStats):
 
 
 
-	
+func update_animation() -> void:
+
+
+	var is_moving := velocity.length() > 10.0
+	if is_moving:
+		if car_sprite:
+			car_sprite.play("default")
+	else:
+		if car_sprite:
+			if car_sprite.is_playing():
+				car_sprite.stop()
+			car_sprite.frame = 0
 	
 
 

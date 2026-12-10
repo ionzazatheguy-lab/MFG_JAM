@@ -4,6 +4,7 @@ const HEART_LIMIT = 9
 
 var current_hearts: int = -1
 var max_hearts: int = -1
+var is_reloading := false
 
 func reset_hearts() -> void:
 	current_hearts = -1

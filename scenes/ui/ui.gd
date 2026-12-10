@@ -24,6 +24,7 @@ func trans_in():
 	animation_player.play("transition_in")
 func trans_out():
 	animation_player.play("transition_out")
+	await animation_player.animation_finished
 
 func sync_up() -> void:
 	var hearts := Autoload.current_hearts
