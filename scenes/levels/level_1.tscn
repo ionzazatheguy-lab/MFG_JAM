@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://tsxwoqwk3ao2"]
 
-[ext_resource type="Texture2D" uid="uid://s8df6vipcdrj" path="res://Assets/level1/Untitled122_20261208171445.png" id="1_6iamk"]
+[ext_resource type="Texture2D" uid="uid://bqra2jsnene4n" path="res://Assets/level1/receptionlvl1.png" id="1_6761a"]
 [ext_resource type="PackedScene" uid="uid://b5il1opmjhout" path="res://scenes/car/car.tscn" id="2_nsrm0"]
 [ext_resource type="PackedScene" uid="uid://dgoeauj5wa8pd" path="res://scenes/level_changer/level_changer.tscn" id="3_6761a"]
 [ext_resource type="PackedScene" uid="uid://bja075xqphsua" path="res://scenes/levels/level_2.tscn" id="4_6761a"]
@@ -12,9 +12,9 @@ size = Vector2(517.14264, 322.85712)
 [node name="level1" type="Node2D" unique_id=39654535]
 
 [node name="level1" type="Sprite2D" parent="." unique_id=250374053]
-position = Vector2(1043, 550)
+position = Vector2(1048, 512)
 scale = Vector2(2.25, 2.25)
-texture = ExtResource("1_6iamk")
+texture = ExtResource("1_6761a")
 
 [node name="CharacterBody2D" parent="." unique_id=827617696 instance=ExtResource("2_nsrm0")]
 position = Vector2(621, 835)
@@ -35,7 +35,7 @@ level = ExtResource("4_6761a")
 ui_node = NodePath("../ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="level_changer" unique_id=1008664214]
-position = Vector2(1.4284668, -21.428894)
+position = Vector2(-11.428677, -105.71448)
 scale = Vector2(0.99999934, 0.99999934)
 shape = SubResource("RectangleShape2D_54q7f")
 
