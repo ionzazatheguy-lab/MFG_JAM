@@ -158,10 +158,11 @@ radius = 81.49847
 radius = 181.02486
 
 [node name="projectile" type="AnimatableBody2D" unique_id=1302387436]
+scale = Vector2(0.25, 0.25)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=159060302]
 sprite_frames = SubResource("SpriteFrames_0d4cy")
-frame_progress = 0.25576293
+frame_progress = 0.9075293
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2044176276]
 shape = SubResource("CircleShape2D_2tkku")
