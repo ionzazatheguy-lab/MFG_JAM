@@ -135,6 +135,8 @@ func steering(steer_input , delta, forward_dir):
 
 func accelerate(boosting, forward_dir, delta, throttle,brake):
 	if boosting:
+		
+		
 		velocity += forward_dir * stats.boost_acceleration * delta
 	elif throttle > 0.0:
 		velocity += forward_dir * throttle * stats.acceleration * delta
@@ -151,10 +153,13 @@ func limit(boosting , delta):
 	elif is_drifting:
 		speed_limit *= stats.drift_speed_mult
 
+
 	if velocity.length() > speed_limit:
 		velocity = velocity.move_toward(velocity.normalized() * speed_limit, stats.overspeed_decel * delta)
 		
 func drift(forward_dir: Vector2, delta: float) -> Vector2:
+	
+	
 	var forward_velocity := forward_dir * velocity.dot(forward_dir)
 	var lateral_velocity: Vector2 = velocity - forward_velocity
 
@@ -163,6 +168,7 @@ func drift(forward_dir: Vector2, delta: float) -> Vector2:
 
 	velocity = forward_velocity + lateral_velocity
 	return lateral_velocity
+	
 	
 func _end_drift(give_boost: bool) -> void:
 	if give_boost and drift_time >= stats.min_drift_time_for_boost:

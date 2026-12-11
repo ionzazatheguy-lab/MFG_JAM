@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://of43hn6qxu3q"]
+
+[ext_resource type="Script" uid="uid://ds5kjm5ss1dny" path="res://scenes/gambling_machine/gambling_machine.gd" id="1_f2t5u"]
+[ext_resource type="Texture2D" uid="uid://co1vcy5yrbu4h" path="res://Assets/slot_machine/image (2).png" id="2_2tkku"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7oyt"]
+atlas = ExtResource("2_2tkku")
+region = Rect2(0, 0, 65, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ba32t"]
+atlas = ExtResource("2_2tkku")
+region = Rect2(66, 0, 66, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yoera"]
+atlas = ExtResource("2_2tkku")
+region = Rect2(134, 0, 70, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4yfks"]
+atlas = ExtResource("2_2tkku")
+region = Rect2(204, 0, 70, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucqls"]
+atlas = ExtResource("2_2tkku")
+region = Rect2(272, 0, 69, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nadre"]
+atlas = ExtResource("2_2tkku")
+region = Rect2(341, 0, 71, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15v4d"]
+atlas = ExtResource("2_2tkku")
+region = Rect2(414, 0, 66, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gued"]
+atlas = ExtResource("2_2tkku")
+region = Rect2(0, 62, 65, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8r5jt"]
+atlas = ExtResource("2_2tkku")
+region = Rect2(65, 62, 65, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dncbb"]
+atlas = ExtResource("2_2tkku")
+region = Rect2(130, 62, 65, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b57kj"]
+atlas = ExtResource("2_2tkku")
+region = Rect2(195, 62, 65, 62)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v48xr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k7oyt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ba32t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yoera")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4yfks")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ucqls")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_nadre")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_15v4d")
+}],
+"loop": 0,
+"name": &"crank",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3gued")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8r5jt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dncbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b57kj")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 10.0
+}]
+
+[node name="gambling_machine" type="CanvasLayer" unique_id=1439139486]
+script = ExtResource("1_f2t5u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1481868957]
+position = Vector2(947, 493)
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_v48xr")
+animation = &"crank"
+frame = 6
+frame_progress = 1.0

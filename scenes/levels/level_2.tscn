@@ -7,28 +7,30 @@
 [ext_resource type="Texture2D" uid="uid://dxrls8j7j6s35" path="res://Assets/Map assets/BJck_table.png" id="4_brxtv"]
 [ext_resource type="PackedScene" uid="uid://dg0ugw7vw4wu" path="res://scenes/ui/ui.tscn" id="4_ibugp"]
 [ext_resource type="PackedScene" uid="uid://dgoeauj5wa8pd" path="res://scenes/level_changer/level_changer.tscn" id="5_qpwj6"]
-[ext_resource type="PackedScene" uid="uid://lxcscxmmhmce" path="res://scenes/levels/prototype/node_2d.tscn" id="6_ibugp"]
+[ext_resource type="PackedScene" uid="uid://d1vpi0tpgh6sr" path="res://scenes/levels/level_3.tscn" id="7_tv7cl"]
 [ext_resource type="Texture2D" uid="uid://bsf8jschtiidf" path="res://Assets/Map assets/Wall.png" id="8_3p04p"]
+[ext_resource type="Texture2D" uid="uid://cife4dgv3qltx" path="res://Assets/level_names/Untitled122_20261211144820.png" id="10_r88tb"]
 [ext_resource type="Texture2D" uid="uid://c4u27dbrnx14d" path="res://Assets/Map assets/wall two sided.png" id="10_tv7cl"]
 [ext_resource type="Texture2D" uid="uid://boduruw7dbll4" path="res://Assets/Map assets/wall three sided.png" id="11_r88tb"]
 [ext_resource type="Texture2D" uid="uid://chsjuwmfx4opm" path="res://Assets/Map assets/wall block.png" id="12_1yj8c"]
+[ext_resource type="PackedScene" uid="uid://0tyh3pk4oxil" path="res://scenes/level_changer/level_changer_sprite.tscn" id="13_tv7cl"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qsp8v"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r88tb"]
 texture = ExtResource("1_8qukl")
 texture_region_size = Vector2i(510, 387)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_gi8aq"]
 tile_size = Vector2i(510, 387)
-sources/0 = SubResource("TileSetAtlasSource_qsp8v")
+sources/0 = SubResource("TileSetAtlasSource_r88tb")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_54q7f"]
-size = Vector2(149.13287, 105.433495)
+size = Vector2(109.59532, 69.36416)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ytjxm"]
 size = Vector2(176, 853)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nt80m"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1yj8c"]
 texture = ExtResource("8_3p04p")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
@@ -50,7 +52,7 @@ texture_region_size = Vector2i(128, 128)
 
 [sub_resource type="TileSet" id="TileSet_j2ofk"]
 tile_size = Vector2i(128, 128)
-sources/0 = SubResource("TileSetAtlasSource_nt80m")
+sources/0 = SubResource("TileSetAtlasSource_1yj8c")
 sources/1 = SubResource("TileSetAtlasSource_ndlae")
 sources/2 = SubResource("TileSetAtlasSource_v8d84")
 sources/3 = SubResource("TileSetAtlasSource_gw1l3")
@@ -100,7 +102,6 @@ texture = ExtResource("1_fiq81")
 position = Vector2(318, 677)
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1875725622]
-visible = false
 position = Vector2(22.857208, -22.856897)
 scale = Vector2(2.8571427, 2.8571427)
 limit_smoothed = true
@@ -108,7 +109,7 @@ position_smoothing_enabled = true
 rotation_smoothing_enabled = true
 
 [node name="Icon5" type="Sprite2D" parent="." unique_id=248256212]
-position = Vector2(940, 372)
+position = Vector2(946, 237)
 scale = Vector2(1.0812501, 1.0812502)
 texture = ExtResource("4_brxtv")
 
@@ -119,45 +120,8 @@ scale = Vector2(1.3333334, 1.3333334)
 position = Vector2(-1, 0.99993896)
 shape = SubResource("RectangleShape2D_54q7f")
 
-[node name="Icon7" type="Sprite2D" parent="." unique_id=1283573771]
-position = Vector2(939.99994, 621)
-scale = Vector2(1.0812501, 1.0812502)
-texture = ExtResource("4_brxtv")
-
-[node name="killzone" parent="Icon7" unique_id=478237904 instance=ExtResource("3_qpwj6")]
-scale = Vector2(1.3333334, 1.3333334)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Icon7/killzone" unique_id=174810717]
-position = Vector2(-2.0809317, 2.7745724)
-shape = SubResource("RectangleShape2D_54q7f")
-
-[node name="Icon8" type="Sprite2D" parent="." unique_id=815238198]
-position = Vector2(936.99994, 869)
-scale = Vector2(1.0812501, 1.0812502)
-texture = ExtResource("4_brxtv")
-
-[node name="killzone" parent="Icon8" unique_id=1082457913 instance=ExtResource("3_qpwj6")]
-scale = Vector2(1.3333334, 1.3333334)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Icon8/killzone" unique_id=9227071]
-position = Vector2(-2.0809317, 2.7745724)
-shape = SubResource("RectangleShape2D_54q7f")
-
-[node name="Icon9" type="Sprite2D" parent="." unique_id=390403734]
-position = Vector2(1315, 876)
-rotation = -3.1415927
-scale = Vector2(1.0812501, 1.0812502)
-texture = ExtResource("4_brxtv")
-
-[node name="killzone" parent="Icon9" unique_id=43327014 instance=ExtResource("3_qpwj6")]
-scale = Vector2(1.3333334, 1.3333334)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Icon9/killzone" unique_id=1316087503]
-position = Vector2(-2.0809317, 2.7745724)
-shape = SubResource("RectangleShape2D_54q7f")
-
 [node name="Icon13" type="Sprite2D" parent="." unique_id=356229864]
-position = Vector2(1315, 876)
+position = Vector2(1348, 738.00006)
 rotation = -3.1415927
 scale = Vector2(1.0812501, 1.0812502)
 texture = ExtResource("4_brxtv")
@@ -170,7 +134,7 @@ position = Vector2(-2.0809317, 2.7745724)
 shape = SubResource("RectangleShape2D_54q7f")
 
 [node name="Icon14" type="Sprite2D" parent="." unique_id=1952482783]
-position = Vector2(1321.9999, 616)
+position = Vector2(948, 801.00006)
 rotation = -3.1415927
 scale = Vector2(1.0812501, 1.0812502)
 texture = ExtResource("4_brxtv")
@@ -192,7 +156,7 @@ texture = ExtResource("4_brxtv")
 scale = Vector2(1.3333334, 1.3333334)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Icon15/killzone" unique_id=749526521]
-position = Vector2(-2.0809317, 2.7745724)
+position = Vector2(0, 3.4682007)
 shape = SubResource("RectangleShape2D_54q7f")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1267270707]
@@ -204,14 +168,24 @@ polygon = PackedVector2Array(124, 962, 122, 114, 1545, 117, 1540, 375, 1662, 375
 
 [node name="level_changer" parent="." unique_id=1015946482 node_paths=PackedStringArray("ui_node") instance=ExtResource("5_qpwj6")]
 position = Vector2(1710, 439)
-level = ExtResource("6_ibugp")
+level = ExtResource("7_tv7cl")
 ui_node = NodePath("../ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="level_changer" unique_id=857052089]
 position = Vector2(31, 76.5)
 shape = SubResource("RectangleShape2D_ytjxm")
 
+[node name="level_changer_sprite" parent="level_changer" unique_id=1317165550 instance=ExtResource("13_tv7cl")]
+position = Vector2(-308.00012, -180)
+rotation = 1.5430604
+scale = Vector2(1.9999999, 1.9999999)
+
 [node name="ui" parent="." unique_id=1772461738 groups=["ui"] instance=ExtResource("4_ibugp")]
+
+[node name="Untitled12220261211144820" type="Sprite2D" parent="ui" unique_id=207664722]
+position = Vector2(1575, 488)
+scale = Vector2(2, 2)
+texture = ExtResource("10_r88tb")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=357478980]
 tile_map_data = PackedByteArray("AAAAAAMAAAAAAAAAAFAAAAIAAAAAAAAAAFAAAAEAAAAAAAAAAFAAAAQAAAAAAAAAAFAAAAUAAAAAAAAAAFAAAAYAAAAAAAAAAFAAAAcAAAAAAAAAAFAAAAAAAAAAAAAAAFABAAgAAAAAAAAAAAAAAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAwAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAwAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAwAAAAAAAAAPAAgAAwAAAAAAAAAPAAcAAwAAAAAAAAAPAAYAAwAAAAAAAAAPAAUAAwAAAAAAAAAPAAQAAwAAAAAAAAAPAAMAAwAAAAAAAAAPAAIAAwAAAAAAAAAPAAEAAwAAAAAAAAAPAAAAAwAAAAAAAAAOAAAAAwAAAAAAAAANAAAAAAAAAAAAADAMAAAAAwAAAAAAAAALAAAAAAAAAAAAADAKAAAAAAAAAAAAADAJAAAAAAAAAAAAADAIAAAAAAAAAAAAADAHAAAAAAAAAAAAADAGAAAAAAAAAAAAADAFAAAAAAAAAAAAADAEAAAAAAAAAAAAADADAAAAAAAAAAAAADACAAAAAAAAAAAAADABAAAAAAAAAAAAADAEAAcAAQAAAAAAAAAEAAYAAQAAAAAAAAAEAAUAAQAAAAAAAAAEAAQAAQAAAAAAAAAEAAMAAgAAAAAAADD//wkAAwAAAAAAAAAAAAkAAwAAAAAAAAABAAkAAwAAAAAAAAACAAkAAwAAAAAAAAADAAkAAwAAAAAAAAAEAAkAAwAAAAAAAAAFAAkAAwAAAAAAAAAGAAkAAwAAAAAAAAAHAAkAAwAAAAAAAAAIAAkAAwAAAAAAAAAJAAkAAwAAAAAAAAAKAAkAAwAAAAAAAAALAAkAAwAAAAAAAAAMAAkAAwAAAAAAAAANAAkAAwAAAAAAAAAOAAkAAwAAAAAAAAAPAAkAAwAAAAAAAAAQAAkAAwAAAAAAAAARAAkAAwAAAAAAAAAMAP//AwAAAAAAAAAMAAIAAgAAAAAAAAAMAAEAAQAAAAAAAAAMAAcAAQAAAAAAAAAMAAYAAQAAAAAAAAAOAAcAAAAAAAAAAGAOAAYAAAAAAAAAAGAOAAUAAAAAAAAAAGAOAAQAAAAAAAAAAGAOAAMAAAAAAAAAAGAOAAIAAAAAAAAAAGAOAAEAAAAAAAAAAGAMAAUAAgAAAAAAADA=")
