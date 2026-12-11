@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://bukxygubxhlkc"]
+[gd_scene format=3 uid="uid://46o3xqsnlpct"]
 
-[ext_resource type="Texture2D" path="res://Assets/projectiles/tokenspritesheetanimation.png" id="1_qxf0c"]
+[ext_resource type="Texture2D" uid="uid://cewdphndxcn6b" path="res://Assets/projectiles/tokenspritesheetanimation.png" id="1_qxf0c"]
 [ext_resource type="PackedScene" uid="uid://0wsdo0i6ix2b" path="res://scenes/kill zone/killzone.tscn" id="2_dgwo2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sxmqc"]
@@ -162,8 +162,8 @@ scale = Vector2(0.25, 0.25)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=159060302]
 sprite_frames = SubResource("SpriteFrames_0d4cy")
-autoplay = "default"
-frame_progress = 0.969485
+aautoplay = "default"
+frame_progress = 0.9075293
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2044176276]
 shape = SubResource("CircleShape2D_2tkku")
