@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cuebjaor6x56j"]
+
+[ext_resource type="Texture2D" uid="uid://dxrls8j7j6s35" path="res://Assets/Map assets/BJck_table.png" id="1_1ys07"]
+[ext_resource type="PackedScene" uid="uid://0wsdo0i6ix2b" path="res://scenes/kill zone/killzone.tscn" id="2_osovj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_54q7f"]
+size = Vector2(109.59532, 69.36416)
+
+[node name="obstacle" type="Sprite2D" unique_id=257985135]
+scale = Vector2(1.0812501, 1.0812502)
+texture = ExtResource("1_1ys07")
+
+[node name="killzone" parent="." unique_id=872733444 instance=ExtResource("2_osovj")]
+scale = Vector2(1.3333334, 1.3333334)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=1374011288]
+position = Vector2(-1, 0.99993896)
+shape = SubResource("RectangleShape2D_54q7f")
