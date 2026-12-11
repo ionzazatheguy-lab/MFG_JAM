@@ -6,6 +6,7 @@ extends CharacterBody2D
 @onready var death: AudioStreamPlayer2D = $death
 @onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
 @onready var car_sprite: AnimatedSprite2D = $car_sprite
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 
 
@@ -190,13 +191,15 @@ func set_state(new_max_speed: float, new_friction: float) -> void:#be careful an
 
 func drift_particles(drifting: bool, lateral_velocity: Vector2) -> void:
 #	big brain shi guys	
-	var should_emit: bool = drifting and lateral_velocity.length() > stats.min_drift_slide_speed
-	drift_left.emitting = should_emit
-	drift_right.emitting = should_emit
+	if drift_left and drift_right:
+		var should_emit: bool = drifting and lateral_velocity.length() > stats.min_drift_slide_speed
+		
+		drift_left.emitting = should_emit
+		drift_right.emitting = should_emit
 
-	var col :Color= stats.spark_color_ready if drift_time >= stats.min_drift_time_for_boost else stats.spark_color_charging
-	(drift_left.process_material as ParticleProcessMaterial).color = col
-	(drift_right.process_material as ParticleProcessMaterial).color = col
+		var col :Color= stats.spark_color_ready if drift_time >= stats.min_drift_time_for_boost else stats.spark_color_charging
+		(drift_left.process_material as ParticleProcessMaterial).color = col
+		(drift_right.process_material as ParticleProcessMaterial).color = col
 
 func add_hearts(amount: int):
 	current_hearts = mini(current_hearts + amount, Autoload.max_hearts)
@@ -210,10 +213,17 @@ func die():
 		return
 	is_dead = true
 	car_sprite.queue_free()
+	drift_left.queue_free()
+	drift_right.queue_free()
+	collision_shape_2d.queue_free()
 	Engine.time_scale = 0.2
 	death.play()
 	gpu_particles_2d.emitting = true
-	
+
+func has_died() -> bool:
+	return is_dead
+
+
 func change_stats(def_stats:CarStats):
 	stats = def_stats
 	

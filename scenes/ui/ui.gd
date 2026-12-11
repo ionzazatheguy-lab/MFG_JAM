@@ -15,6 +15,7 @@ func _physics_process(delta: float) -> void:
 	sync_up()
 
 func _ready() -> void:
+	Engine.time_scale = 1.0
 	current_hearts = Autoload.current_hearts
 	#tyres_2.visible = false
 	#tyres_3.visible = false

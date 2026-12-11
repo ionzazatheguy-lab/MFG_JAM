@@ -1,2 +1,2 @@
 extends CanvasLayer
-@onready var slot machine: AnimatedSprite2D = $AnimatedSprite2D
+@onready var slot_machine: AnimatedSprite2D = $AnimatedSprite2D
