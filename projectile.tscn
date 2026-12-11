@@ -162,6 +162,7 @@ scale = Vector2(0.25, 0.25)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=159060302]
 sprite_frames = SubResource("SpriteFrames_0d4cy")
+aautoplay = "default"
 frame_progress = 0.9075293
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2044176276]

@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://dgoeauj5wa8pd"]
 
 [ext_resource type="Script" uid="uid://yjt1yjvad3on" path="res://scenes/level_changer/level_changer.gd" id="1_ibxjd"]
+[ext_resource type="AudioStream" uid="uid://denhyxpdu5v4k" path="res://Assets/level_changer/sound.wav" id="2_t81nn"]
 
 [node name="level_changer" type="Area2D" unique_id=1015946482]
 script = ExtResource("1_ibxjd")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1755730648]
+stream = ExtResource("2_t81nn")
+bus = &"sfx"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

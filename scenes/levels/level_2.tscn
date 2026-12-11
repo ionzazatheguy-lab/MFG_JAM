@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://0wsdo0i6ix2b" path="res://scenes/kill zone/killzone.tscn" id="3_qpwj6"]
 [ext_resource type="Texture2D" uid="uid://dxrls8j7j6s35" path="res://Assets/Map assets/BJck_table.png" id="4_brxtv"]
 [ext_resource type="PackedScene" uid="uid://dg0ugw7vw4wu" path="res://scenes/ui/ui.tscn" id="4_ibugp"]
+[ext_resource type="PackedScene" uid="uid://cuebjaor6x56j" path="res://scenes/obstacle/obstacle.tscn" id="4_r88tb"]
 [ext_resource type="PackedScene" uid="uid://dgoeauj5wa8pd" path="res://scenes/level_changer/level_changer.tscn" id="5_qpwj6"]
 [ext_resource type="PackedScene" uid="uid://d1vpi0tpgh6sr" path="res://scenes/levels/level_3.tscn" id="7_tv7cl"]
 [ext_resource type="Texture2D" uid="uid://bsf8jschtiidf" path="res://Assets/Map assets/Wall.png" id="8_3p04p"]
@@ -108,17 +109,8 @@ limit_smoothed = true
 position_smoothing_enabled = true
 rotation_smoothing_enabled = true
 
-[node name="Icon5" type="Sprite2D" parent="." unique_id=248256212]
+[node name="obstacle" parent="." unique_id=257985135 instance=ExtResource("4_r88tb")]
 position = Vector2(946, 237)
-scale = Vector2(1.0812501, 1.0812502)
-texture = ExtResource("4_brxtv")
-
-[node name="killzone" parent="Icon5" unique_id=872733444 instance=ExtResource("3_qpwj6")]
-scale = Vector2(1.3333334, 1.3333334)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Icon5/killzone" unique_id=1956866297]
-position = Vector2(-1, 0.99993896)
-shape = SubResource("RectangleShape2D_54q7f")
 
 [node name="Icon13" type="Sprite2D" parent="." unique_id=356229864]
 position = Vector2(1348, 738.00006)
@@ -183,7 +175,7 @@ scale = Vector2(1.9999999, 1.9999999)
 [node name="ui" parent="." unique_id=1772461738 groups=["ui"] instance=ExtResource("4_ibugp")]
 
 [node name="Untitled12220261211144820" type="Sprite2D" parent="ui" unique_id=207664722]
-position = Vector2(1575, 488)
+position = Vector2(1358, 1013)
 scale = Vector2(2, 2)
 
 [node name="Lvl2" type="Sprite2D" parent="ui" unique_id=2088555288]
