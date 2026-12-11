@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dun4ngthhcdml"
-path="res://.godot/imported/Untitled122_20261211145045.png-dde5d5af71d9d931f7ec11fe822f2b10.ctex"
+uid="uid://dgkj6bx0ao3p8"
+path="res://.godot/imported/lvl11.png-c8787ee4a203dd5d746733f0c7b85dfc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/level_names/Untitled122_20261211145045.png"
-dest_files=["res://.godot/imported/Untitled122_20261211145045.png-dde5d5af71d9d931f7ec11fe822f2b10.ctex"]
+source_file="res://Assets/level_names/lvl11.png"
+dest_files=["res://.godot/imported/lvl11.png-c8787ee4a203dd5d746733f0c7b85dfc.ctex"]
 
 [params]
 

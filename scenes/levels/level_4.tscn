@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dlnej4ybg66j8" path="res://Assets/Map assets/flooring.jpg" id="1_um320"]
 [ext_resource type="PackedScene" uid="uid://b5il1opmjhout" path="res://scenes/car/car.tscn" id="2_glw47"]
 [ext_resource type="PackedScene" uid="uid://dg0ugw7vw4wu" path="res://scenes/ui/ui.tscn" id="3_4wsov"]
+[ext_resource type="Texture2D" uid="uid://cdf38hjca5ve" path="res://Assets/level_names/lvl4.png" id="4_4wsov"]
 [ext_resource type="Texture2D" uid="uid://bsf8jschtiidf" path="res://Assets/Map assets/Wall.png" id="4_qvnao"]
 [ext_resource type="Texture2D" uid="uid://c4u27dbrnx14d" path="res://Assets/Map assets/wall two sided.png" id="5_hsvsk"]
 [ext_resource type="Texture2D" uid="uid://boduruw7dbll4" path="res://Assets/Map assets/wall three sided.png" id="6_fcb7b"]
@@ -10,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://dgoeauj5wa8pd" path="res://scenes/level_changer/level_changer.tscn" id="8_pmra4"]
 [ext_resource type="PackedScene" uid="uid://0tyh3pk4oxil" path="res://scenes/level_changer/level_changer_sprite.tscn" id="9_1bx01"]
 [ext_resource type="PackedScene" uid="uid://b1rmg7on7agma" path="res://scenes/levels/level_5.tscn" id="9_glw47"]
-[ext_resource type="Texture2D" uid="uid://cdgjpo7twr0ac" path="res://Assets/level_names/Untitled122_20261211145022.png" id="11_4wsov"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vq5n0"]
 texture = ExtResource("1_um320")
@@ -67,9 +67,9 @@ rotation_smoothing_enabled = true
 [node name="ui" parent="." unique_id=1772461738 groups=["ui"] instance=ExtResource("3_4wsov")]
 
 [node name="Untitled12220261211145022" type="Sprite2D" parent="ui" unique_id=1740391188]
-position = Vector2(1562, 477)
-scale = Vector2(2, 2)
-texture = ExtResource("11_4wsov")
+position = Vector2(1853, 71.00006)
+scale = Vector2(1.8115942, 1.625)
+texture = ExtResource("4_4wsov")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1574808854]
 tile_map_data = PackedByteArray("AAD//wkAAwAAAAAAAAABAAkAAwAAAAAAAAACAAkAAwAAAAAAAAADAAkAAwAAAAAAAAAFAAkAAwAAAAAAAAAGAAkAAwAAAAAAAAAHAAkAAwAAAAAAAAAIAAkAAwAAAAAAAAANAAkAAwAAAAAAAAAOAAkAAwAAAAAAAAAPAAkAAwAAAAAAAAAQAAkAAwAAAAAAAAARAAkAAwAAAAAAAAA=")

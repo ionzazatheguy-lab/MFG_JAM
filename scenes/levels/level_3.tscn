@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dlnej4ybg66j8" path="res://Assets/Map assets/flooring.jpg" id="1_2bnyt"]
 [ext_resource type="PackedScene" uid="uid://b5il1opmjhout" path="res://scenes/car/car.tscn" id="2_n6eey"]
 [ext_resource type="PackedScene" uid="uid://dg0ugw7vw4wu" path="res://scenes/ui/ui.tscn" id="3_qi5uv"]
-[ext_resource type="Texture2D" uid="uid://dqhxr0fwp86dr" path="res://Assets/level_names/Untitled122_20261211144957.png" id="4_2bnyt"]
+[ext_resource type="Texture2D" uid="uid://dhdpag8otoqkl" path="res://Assets/level_names/lvl3.png" id="4_2bnyt"]
 [ext_resource type="Texture2D" uid="uid://bsf8jschtiidf" path="res://Assets/Map assets/Wall.png" id="4_f6egh"]
 [ext_resource type="Texture2D" uid="uid://c4u27dbrnx14d" path="res://Assets/Map assets/wall two sided.png" id="5_t4txi"]
 [ext_resource type="Texture2D" uid="uid://boduruw7dbll4" path="res://Assets/Map assets/wall three sided.png" id="6_apo5x"]
@@ -66,7 +66,7 @@ rotation_smoothing_enabled = true
 [node name="ui" parent="." unique_id=1772461738 groups=["ui"] instance=ExtResource("3_qi5uv")]
 
 [node name="Untitled12220261211144957" type="Sprite2D" parent="." unique_id=1101112146]
-position = Vector2(1564, 485)
+position = Vector2(1845, 49)
 scale = Vector2(2, 2)
 texture = ExtResource("4_2bnyt")
 
