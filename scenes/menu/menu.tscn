@@ -1,0 +1,120 @@
+[gd_scene format=4 uid="uid://ccqi44o17njdy"]
+
+[ext_resource type="PackedScene" uid="uid://b5il1opmjhout" path="res://scenes/car/car.tscn" id="1_3y2rt"]
+[ext_resource type="PackedScene" uid="uid://dg0ugw7vw4wu" path="res://scenes/ui/ui.tscn" id="2_t0a87"]
+[ext_resource type="Texture2D" uid="uid://bsf8jschtiidf" path="res://Assets/Map assets/Wall.png" id="3_qo0fc"]
+[ext_resource type="Texture2D" uid="uid://c4u27dbrnx14d" path="res://Assets/Map assets/wall two sided.png" id="4_k48pe"]
+[ext_resource type="Texture2D" uid="uid://boduruw7dbll4" path="res://Assets/Map assets/wall three sided.png" id="5_f2fum"]
+[ext_resource type="Texture2D" uid="uid://chsjuwmfx4opm" path="res://Assets/Map assets/wall block.png" id="6_kaijy"]
+[ext_resource type="Texture2D" uid="uid://dlnej4ybg66j8" path="res://Assets/Map assets/flooring.jpg" id="7_y4i35"]
+[ext_resource type="Script" uid="uid://blcy6yygqvgxi" path="res://scenes/menu/menu.gd" id="8_k48pe"]
+[ext_resource type="FontFile" uid="uid://cyxoldv616h6s" path="res://Assets/fonts/Rubik_Bubbles/RubikBubbles-Regular.ttf" id="8_t0a87"]
+[ext_resource type="PackedScene" uid="uid://tsxwoqwk3ao2" path="res://scenes/levels/level_1.tscn" id="9_f2fum"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rcuxh"]
+texture = ExtResource("3_qo0fc")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_64m6r"]
+texture = ExtResource("4_k48pe")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pjdsv"]
+texture = ExtResource("5_f2fum")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2j8sj"]
+texture = ExtResource("6_kaijy")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_55a8x"]
+tile_size = Vector2i(128, 128)
+sources/0 = SubResource("TileSetAtlasSource_rcuxh")
+sources/1 = SubResource("TileSetAtlasSource_64m6r")
+sources/2 = SubResource("TileSetAtlasSource_pjdsv")
+sources/3 = SubResource("TileSetAtlasSource_2j8sj")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rrod7"]
+texture = ExtResource("7_y4i35")
+texture_region_size = Vector2i(510, 387)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_faisu"]
+tile_size = Vector2i(510, 387)
+sources/0 = SubResource("TileSetAtlasSource_rrod7")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t0a87"]
+bg_color = Color(0.84313726, 0.64705884, 0, 0)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+expand_margin_left = 20.0
+expand_margin_right = 20.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t0a87"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t2e6u"]
+bg_color = Color(0.84313726, 0.64705884, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+expand_margin_left = 20.0
+expand_margin_right = 20.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qo0fc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k48pe"]
+
+[node name="menu" type="Node2D" unique_id=506412216]
+
+[node name="CharacterBody2D" parent="." unique_id=827617696 instance=ExtResource("1_3y2rt")]
+position = Vector2(1018.99994, 589)
+can_move = false
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1369997470]
+position = Vector2(22.857208, -22.856897)
+scale = Vector2(2.8571427, 2.8571427)
+limit_smoothed = true
+
+[node name="ui" parent="." unique_id=1772461738 groups=["ui"] instance=ExtResource("2_t0a87")]
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=495789436]
+tile_map_data = PackedByteArray("AAAAAAMAAAAAAAAAAFAAAAIAAAAAAAAAAFAAAAEAAAAAAAAAAFAAAAQAAAAAAAAAAFAAAAUAAAAAAAAAAFAAAAYAAAAAAAAAAFAAAAcAAAAAAAAAAFAAAAAAAAAAAAAAAFABAAgAAAAAAAAAAAAAAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAwAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAwAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAwAAAAAAAAAPAAgAAwAAAAAAAAAPAAcAAwAAAAAAAAAPAAYAAwAAAAAAAAAPAAUAAwAAAAAAAAAPAAQAAwAAAAAAAAAPAAMAAwAAAAAAAAAPAAIAAwAAAAAAAAAPAAEAAwAAAAAAAAAPAAAAAwAAAAAAAAAOAAAAAwAAAAAAAAANAAAAAAAAAAAAADAMAAAAAwAAAAAAAAALAAAAAAAAAAAAADAKAAAAAAAAAAAAADAJAAAAAAAAAAAAADAIAAAAAAAAAAAAADAHAAAAAAAAAAAAADAGAAAAAAAAAAAAADAFAAAAAAAAAAAAADAEAAAAAAAAAAAAADADAAAAAAAAAAAAADACAAAAAAAAAAAAADABAAAAAAAAAAAAADAEAAcAAQAAAAAAAAAEAAYAAQAAAAAAAAAEAAUAAQAAAAAAAAAEAAQAAQAAAAAAAAAEAAMAAgAAAAAAADD//wkAAwAAAAAAAAAAAAkAAwAAAAAAAAABAAkAAwAAAAAAAAACAAkAAwAAAAAAAAADAAkAAwAAAAAAAAAEAAkAAwAAAAAAAAAFAAkAAwAAAAAAAAAGAAkAAwAAAAAAAAAHAAkAAwAAAAAAAAAIAAkAAwAAAAAAAAAJAAkAAwAAAAAAAAAKAAkAAwAAAAAAAAALAAkAAwAAAAAAAAAMAAkAAwAAAAAAAAANAAkAAwAAAAAAAAAOAAkAAwAAAAAAAAAPAAkAAwAAAAAAAAAQAAkAAwAAAAAAAAARAAkAAwAAAAAAAAAMAP//AwAAAAAAAAAMAAIAAgAAAAAAAAAMAAEAAQAAAAAAAAAMAAcAAQAAAAAAAAAMAAYAAQAAAAAAAAAOAAcAAAAAAAAAAGAOAAYAAAAAAAAAAGAOAAUAAAAAAAAAAGAOAAQAAAAAAAAAAGAOAAMAAAAAAAAAAGAOAAIAAAAAAAAAAGAOAAEAAAAAAAAAAGAMAAUAAgAAAAAAADA=")
+tile_set = SubResource("TileSet_55a8x")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=157708012]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAACAAIAAAAAAAAAAAACAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAABAAEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_faisu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1235277977]
+script = ExtResource("8_k48pe")
+level_1 = ExtResource("9_f2fum")
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=805374863]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = 213.0
+offset_right = 30.0
+offset_bottom = 244.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_t0a87")
+theme_override_font_sizes/font_size = 105
+theme_override_styles/normal = SubResource("StyleBoxFlat_t0a87")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_t0a87")
+theme_override_styles/hover = SubResource("StyleBoxFlat_t2e6u")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_qo0fc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_k48pe")
+text = "PLAY"
+
+[connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer" method="_on_button_pressed"]

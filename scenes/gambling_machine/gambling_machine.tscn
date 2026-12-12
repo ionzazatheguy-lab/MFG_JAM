@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://ds5kjm5ss1dny" path="res://scenes/gambling_machine/gambling_machine.gd" id="1_f2t5u"]
 [ext_resource type="Texture2D" uid="uid://co1vcy5yrbu4h" path="res://Assets/slot_machine/image (2).png" id="2_2tkku"]
 [ext_resource type="FontFile" uid="uid://cyxoldv616h6s" path="res://Assets/fonts/Rubik_Bubbles/RubikBubbles-Regular.ttf" id="3_2tkku"]
+[ext_resource type="AudioStream" uid="uid://blvnpsfwfwtbw" path="res://Assets/slot_machine/freesound_community-cash-register-purchase-87313.mp3" id="4_ba32t"]
+[ext_resource type="AudioStream" uid="uid://cvwyvebtd72g8" path="res://Assets/slot_machine/freesound_community-slot-machine-payout-81725.mp3" id="5_yoera"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k7oyt"]
 atlas = ExtResource("2_2tkku")
@@ -94,6 +96,20 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4yfks"]
+bg_color = Color(0.29589474, 0.8557201, 0.99999994, 0.45490196)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2tkku"]
+bg_color = Color(0.96862745, 0.9529412, 0, 0.70980394)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tcn38"]
 load_path = "res://.godot/imported/image (2).png-733d77f85aa857cc4c22c3609622ab7e.ctex"
 
@@ -107,32 +123,84 @@ radius = 181.0
 script = ExtResource("1_f2t5u")
 
 [node name="slot_ui" type="CanvasLayer" parent="." unique_id=616414770]
-visible = false
 
 [node name="space" type="Label" parent="slot_ui" unique_id=1316707375]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -413.0
+offset_top = -209.0
+offset_right = 498.0
+offset_bottom = -137.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("3_2tkku")
+theme_override_font_sizes/font_size = 60
+text = "Press Space to crank it up"
+
+[node name="space2" type="Label" parent="slot_ui" unique_id=548523915]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -455.5
-offset_top = 322.0
-offset_right = 455.5
-offset_bottom = 394.0
+offset_left = 225.0
+offset_top = 49.0
+offset_right = 922.0
+offset_bottom = 121.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_fonts/font = ExtResource("3_2tkku")
-theme_override_font_sizes/font_size = 60
-text = "Press Space to gameble 1 life"
+theme_override_font_sizes/font_size = 54
+text = "choose hearts to gamble"
 
 [node name="slot_machine_ui" type="AnimatedSprite2D" parent="slot_ui" unique_id=1481868957]
-position = Vector2(947, 493)
+position = Vector2(1010.00006, 484.99997)
 scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_v48xr")
-animation = &"sliding"
+animation = &"crank"
 
 [node name="slot_scroll_timer" type="Timer" parent="slot_ui" unique_id=1341842592]
+
+[node name="bet1" type="Button" parent="slot_ui" unique_id=605960608]
+offset_left = 1388.0
+offset_top = 248.0
+offset_right = 1541.0
+offset_bottom = 303.0
+theme_override_fonts/font = ExtResource("3_2tkku")
+theme_override_font_sizes/font_size = 57
+theme_override_styles/normal = SubResource("StyleBoxFlat_4yfks")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2tkku")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4yfks")
+text = "1 heart"
+
+[node name="bet2" type="Button" parent="slot_ui" unique_id=116905246]
+offset_left = 1388.0
+offset_top = 342.0
+offset_right = 1600.0
+offset_bottom = 411.0
+theme_override_fonts/font = ExtResource("3_2tkku")
+theme_override_font_sizes/font_size = 57
+theme_override_styles/normal = SubResource("StyleBoxFlat_4yfks")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4yfks")
+text = "2 hearts"
+
+[node name="bet3" type="Button" parent="slot_ui" unique_id=473740578]
+offset_left = 1388.0
+offset_top = 443.0
+offset_right = 1600.0
+offset_bottom = 512.0
+theme_override_fonts/font = ExtResource("3_2tkku")
+theme_override_font_sizes/font_size = 57
+theme_override_styles/normal = SubResource("StyleBoxFlat_4yfks")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4yfks")
+text = "3 hearts"
 
 [node name="slot_game" type="Sprite2D" parent="." unique_id=1487795054]
 scale = Vector2(2, 2)
@@ -145,7 +213,6 @@ position = Vector2(-9, -0.5)
 shape = SubResource("RectangleShape2D_k7oyt")
 
 [node name="e" type="Label" parent="." unique_id=1673617933]
-visible = false
 offset_left = 61.0
 offset_top = -26.0
 offset_right = 101.0
@@ -159,3 +226,15 @@ text = "Press E to gamble"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="gamble_area" unique_id=1928494475]
 shape = SubResource("CircleShape2D_u7aum")
+
+[node name="reward_given" type="AudioStreamPlayer" parent="." unique_id=2119528838]
+stream = ExtResource("4_ba32t")
+bus = &"sfx"
+
+[node name="sliding_sound" type="AudioStreamPlayer" parent="." unique_id=2102161306]
+stream = ExtResource("5_yoera")
+bus = &"sfx"
+
+[connection signal="pressed" from="slot_ui/bet1" to="." method="_on_bet_1_pressed"]
+[connection signal="pressed" from="slot_ui/bet2" to="." method="_on_bet_2_pressed"]
+[connection signal="pressed" from="slot_ui/bet3" to="." method="_on_bet_3_pressed"]

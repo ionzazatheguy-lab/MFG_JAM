@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dgoeauj5wa8pd" path="res://scenes/level_changer/level_changer.tscn" id="8_gruok"]
 [ext_resource type="PackedScene" uid="uid://0tyh3pk4oxil" path="res://scenes/level_changer/level_changer_sprite.tscn" id="9_h717f"]
 [ext_resource type="PackedScene" uid="uid://bdkxvncfxyowd" path="res://scenes/levels/level_6.tscn" id="9_tqnj0"]
-[ext_resource type="Texture2D" uid="uid://0x7vkh8m2jyt" path="res://Assets/level_names/Untitled122_20261211145034.png" id="11_dwyms"]
+[ext_resource type="Texture2D" uid="uid://de5binm5gwbnj" path="res://Assets/level_names/lvl5.png" id="11_dwyms"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vq5n0"]
 texture = ExtResource("1_vvoq0")
@@ -86,4 +86,7 @@ scale = Vector2(1.9999999, 1.9999999)
 [node name="Untitled12220261211145034" type="Sprite2D" parent="ui" unique_id=386405366]
 position = Vector2(1563, 482)
 scale = Vector2(2, 2)
+
+[node name="Lvl5" type="Sprite2D" parent="." unique_id=1769310822]
+position = Vector2(1911, 53)
 texture = ExtResource("11_dwyms")
