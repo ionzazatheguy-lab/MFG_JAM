@@ -50,6 +50,9 @@ sources/1 = SubResource("TileSetAtlasSource_05se8")
 sources/2 = SubResource("TileSetAtlasSource_12cdj")
 sources/3 = SubResource("TileSetAtlasSource_r3huh")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onxnm"]
+size = Vector2(111, 166)
+
 [node name="level_5" type="Node2D" unique_id=1167099307]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1334481329]
@@ -91,10 +94,11 @@ level = ExtResource("9_tqnj0")
 ui_node = NodePath("../ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="level_changer" unique_id=796309547]
-position = Vector2(31, 76.5)
+position = Vector2(268, 118)
+shape = SubResource("RectangleShape2D_onxnm")
 
 [node name="level_changer_sprite" parent="level_changer" unique_id=1317165550 instance=ExtResource("9_h717f")]
-position = Vector2(-308.00012, -180)
+position = Vector2(-56.99997, -150)
 rotation = 1.5430604
 scale = Vector2(1.9999999, 1.9999999)
 
@@ -105,7 +109,9 @@ position = Vector2(1563, 482)
 scale = Vector2(2, 2)
 
 [node name="Lvl5" type="Sprite2D" parent="." unique_id=1769310822]
-position = Vector2(1911, 53)
+position = Vector2(2128, 545)
+rotation = 1.5707964
+scale = Vector2(2.075, 2.175)
 texture = ExtResource("11_dwyms")
 
 [node name="projectile" parent="." unique_id=1302387436 instance=ExtResource("12_6xwso")]
@@ -140,6 +146,18 @@ rotation = 0.010918677
 
 [node name="obstacle4" parent="." unique_id=1417662282 instance=ExtResource("13_5ke18")]
 position = Vector2(1270, 714.99994)
+rotation = 0.010918677
+
+[node name="obstacle8" parent="." unique_id=569536024 instance=ExtResource("13_5ke18")]
+position = Vector2(1596, 536.99994)
+rotation = 0.010918677
+
+[node name="obstacle9" parent="." unique_id=1088790606 instance=ExtResource("13_5ke18")]
+position = Vector2(1661.9998, 209.99998)
+rotation = 0.010918677
+
+[node name="obstacle10" parent="." unique_id=360801995 instance=ExtResource("13_5ke18")]
+position = Vector2(1699.9999, 874.9999)
 rotation = 0.010918677
 
 [node name="obstacle5" parent="." unique_id=1386769705 instance=ExtResource("13_5ke18")]

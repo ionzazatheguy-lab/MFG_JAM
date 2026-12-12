@@ -3,13 +3,15 @@
 [ext_resource type="Texture2D" uid="uid://dlnej4ybg66j8" path="res://Assets/Map assets/flooring.jpg" id="1_e18e5"]
 [ext_resource type="PackedScene" uid="uid://b5il1opmjhout" path="res://scenes/car/car.tscn" id="2_m5qie"]
 [ext_resource type="PackedScene" uid="uid://dg0ugw7vw4wu" path="res://scenes/ui/ui.tscn" id="3_kydov"]
-[ext_resource type="Texture2D" uid="uid://dun4ngthhcdml" path="res://Assets/level_names/Untitled122_20261211145045.png" id="4_m5qie"]
+[ext_resource type="Texture2D" uid="uid://d0wjjuu5q0tav" path="res://Assets/level_names/lvl6.png" id="4_4wfvb"]
 [ext_resource type="Texture2D" uid="uid://bsf8jschtiidf" path="res://Assets/Map assets/Wall.png" id="4_uwlxl"]
 [ext_resource type="Texture2D" uid="uid://c4u27dbrnx14d" path="res://Assets/Map assets/wall two sided.png" id="5_4wfvb"]
 [ext_resource type="Texture2D" uid="uid://boduruw7dbll4" path="res://Assets/Map assets/wall three sided.png" id="6_tqv5a"]
 [ext_resource type="Texture2D" uid="uid://chsjuwmfx4opm" path="res://Assets/Map assets/wall block.png" id="7_ppjov"]
 [ext_resource type="PackedScene" uid="uid://dgoeauj5wa8pd" path="res://scenes/level_changer/level_changer.tscn" id="8_pafwe"]
 [ext_resource type="PackedScene" uid="uid://0tyh3pk4oxil" path="res://scenes/level_changer/level_changer_sprite.tscn" id="9_gf2l7"]
+[ext_resource type="PackedScene" uid="uid://46o3xqsnlpct" path="res://projectile.tscn" id="11_tqv5a"]
+[ext_resource type="PackedScene" uid="uid://cuebjaor6x56j" path="res://scenes/obstacle/obstacle.tscn" id="12_ppjov"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vq5n0"]
 texture = ExtResource("1_e18e5")
@@ -47,10 +49,13 @@ sources/1 = SubResource("TileSetAtlasSource_05se8")
 sources/2 = SubResource("TileSetAtlasSource_12cdj")
 sources/3 = SubResource("TileSetAtlasSource_r3huh")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ke18"]
+size = Vector2(168, 98.5)
+
 [node name="level_6" type="Node2D" unique_id=439125369]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1984908406]
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAACAAIAAAAAAAAAAAACAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAABAAEAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_xt2o7")
 
 [node name="CharacterBody2D" parent="." unique_id=827617696 instance=ExtResource("2_m5qie")]
@@ -66,12 +71,12 @@ rotation_smoothing_enabled = true
 [node name="ui" parent="." unique_id=1772461738 groups=["ui"] instance=ExtResource("3_kydov")]
 
 [node name="Untitled12220261211145045" type="Sprite2D" parent="ui" unique_id=286664514]
-position = Vector2(1556, 495)
-scale = Vector2(2, 2)
-texture = ExtResource("4_m5qie")
+position = Vector2(2355, -67)
+scale = Vector2(2.475, 2.475)
+texture = ExtResource("4_4wfvb")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=641985117]
-tile_map_data = PackedByteArray("AAD//wkAAwAAAAAAAAABAAkAAwAAAAAAAAACAAkAAwAAAAAAAAADAAkAAwAAAAAAAAAFAAkAAwAAAAAAAAAGAAkAAwAAAAAAAAAHAAkAAwAAAAAAAAAIAAkAAwAAAAAAAAANAAkAAwAAAAAAAAAOAAkAAwAAAAAAAAAPAAkAAwAAAAAAAAAQAAkAAwAAAAAAAAARAAkAAwAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAFD//wEAAAAAAAAAAFD//wIAAAAAAAAAAFD//wMAAAAAAAAAAFD//wQAAAAAAAAAAFD//wUAAAAAAAAAAFD//wYAAAAAAAAAAFD//wcAAAAAAAAAAFD//wgAAAAAAAAAAFD//wkAAAAAAAAAAFD//woAAAAAAAAAAFD//wsAAAAAAAAAAFAAAP//AAAAAAAAADAAAAwAAAAAAAAAAAABAP//AAAAAAAAADABAAwAAAAAAAAAAAACAP//AAAAAAAAADACAAwAAAAAAAAAAAADAP//AAAAAAAAADADAAwAAAAAAAAAAAAEAP//AAAAAAAAADAEAAwAAAAAAAAAAAAFAP//AAAAAAAAADAFAAwAAAAAAAAAAAAGAP//AAAAAAAAADAGAAwAAAAAAAAAAAAHAP//AAAAAAAAADAHAAwAAAAAAAAAAAAIAP//AAAAAAAAADAIAAwAAAAAAAAAAAAJAP//AAAAAAAAADAJAAwAAAAAAAAAAAAKAP//AAAAAAAAADAKAAwAAAAAAAAAAAALAP//AAAAAAAAADALAAwAAAAAAAAAAAAMAP//AAAAAAAAADAMAAwAAAAAAAAAAAANAP//AAAAAAAAADANAAwAAAAAAAAAAAAOAP//AAAAAAAAADAOAAwAAAAAAAAAAAAPAP//AAAAAAAAADAPAAwAAAAAAAAAAAAQAAAAAAAAAAAAAGAQAAEAAAAAAAAAAGAQAAIAAAAAAAAAAGAQAAMAAAAAAAAAAGAQAAQAAAAAAAAAAGAQAAUAAAAAAAAAAGAQAAYAAAAAAAAAAGAQAAcAAAAAAAAAAGAQAAgAAAAAAAAAAGADAAsAAwAAAAAAAAADAAoAAwAAAAAAAAADAAkAAwAAAAAAAAADAAgAAwAAAAAAAAADAAcAAwAAAAAAAAAEAAcAAwAAAAAAAAAEAAgAAwAAAAAAAAAEAAkAAwAAAAAAAAAEAAoAAwAAAAAAAAAEAAsAAwAAAAAAAAADAAYAAwAAAAAAAAADAAUAAwAAAAAAAAADAAQAAwAAAAAAAAADAAMAAwAAAAAAAAAEAAMAAwAAAAAAAAAEAAQAAwAAAAAAAAAEAAUAAwAAAAAAAAAEAAYAAwAAAAAAAAAIAAAAAwAAAAAAAAAIAAEAAwAAAAAAAAAIAAIAAwAAAAAAAAAIAAMAAwAAAAAAAAAIAAQAAwAAAAAAAAAIAAUAAwAAAAAAAAAJAAUAAwAAAAAAAAAJAAQAAwAAAAAAAAAJAAMAAwAAAAAAAAAJAAIAAwAAAAAAAAAJAAEAAwAAAAAAAAAJAAAAAwAAAAAAAAAIAAYAAwAAAAAAAAAIAAcAAwAAAAAAAAAIAAgAAwAAAAAAAAAJAAgAAwAAAAAAAAAJAAcAAwAAAAAAAAAJAAYAAwAAAAAAAAANAAQAAwAAAAAAAAANAAUAAwAAAAAAAAANAAYAAwAAAAAAAAANAAcAAwAAAAAAAAANAAgAAwAAAAAAAAANAAkAAwAAAAAAAAANAAoAAwAAAAAAAAANAAsAAwAAAAAAAAAOAAQAAwAAAAAAAAAOAAUAAwAAAAAAAAAOAAYAAwAAAAAAAAAOAAcAAwAAAAAAAAAOAAgAAwAAAAAAAAAOAAkAAwAAAAAAAAAOAAoAAwAAAAAAAAAOAAsAAwAAAAAAAAANAAMAAwAAAAAAAAAOAAMAAwAAAAAAAAA=")
 tile_set = SubResource("TileSet_lc5pf")
 
 [node name="level_changer" parent="." unique_id=1015946482 node_paths=PackedStringArray("ui_node") instance=ExtResource("8_pafwe")]
@@ -79,9 +84,30 @@ position = Vector2(1710, 439)
 ui_node = NodePath("../ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="level_changer" unique_id=329046108]
-position = Vector2(31, 76.5)
+position = Vector2(651, -361)
+shape = SubResource("RectangleShape2D_5ke18")
 
 [node name="level_changer_sprite" parent="level_changer" unique_id=1317165550 instance=ExtResource("9_gf2l7")]
-position = Vector2(-308.00012, -180)
-rotation = 1.5430604
+position = Vector2(379.00006, -35.99994)
 scale = Vector2(1.9999999, 1.9999999)
+
+[node name="projectile2" parent="." unique_id=1302387436 instance=ExtResource("11_tqv5a")]
+position = Vector2(1060, 1599)
+
+[node name="projectile3" parent="." unique_id=1919506887 instance=ExtResource("11_tqv5a")]
+position = Vector2(1231, 1089)
+
+[node name="projectile4" parent="." unique_id=1827874083 instance=ExtResource("11_tqv5a")]
+position = Vector2(1794, 504)
+scale = Vector2(0.53000003, 0.53)
+
+[node name="obstacle10" parent="." unique_id=257985135 instance=ExtResource("12_ppjov")]
+position = Vector2(2470.9998, 1483.0001)
+rotation = -0.5235988
+scale = Vector2(1.5307171, 1.5307174)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=262870779]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=970857565]
+build_mode = 1
+polygon = PackedVector2Array(15, 1523, 379, 1541, 401, 389, 628, 384, 644, 1532, 1670, 1541, 1668, 388, 1917, 389, 1927, 1541, 2563, 1541, 2559, -11, 2176, 6, 2174, 1151, 2050, 1148, 2038, 4, 1287, 1, 1283, 1149, 1030, 1149, 1020, -11, 504, -13, -12, -7)
