@@ -32,7 +32,7 @@ func sync_up() -> void:
 	if hearts == -1:
 		return
 
-	var tyre_count := ceili(Autoload.max_hearts / float(HEARTS_PER_TYRE))
+	var tyre_count := ceili(maxi(Autoload.max_hearts, hearts) / float(HEARTS_PER_TYRE))
 
 	for i in tyre_nodes.size():
 		var tyre := tyre_nodes[i]

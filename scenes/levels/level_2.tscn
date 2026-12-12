@@ -15,15 +15,16 @@
 [ext_resource type="Texture2D" uid="uid://boduruw7dbll4" path="res://Assets/Map assets/wall three sided.png" id="11_r88tb"]
 [ext_resource type="Texture2D" uid="uid://chsjuwmfx4opm" path="res://Assets/Map assets/wall block.png" id="12_1yj8c"]
 [ext_resource type="PackedScene" uid="uid://0tyh3pk4oxil" path="res://scenes/level_changer/level_changer_sprite.tscn" id="13_tv7cl"]
+[ext_resource type="PackedScene" uid="uid://of43hn6qxu3q" path="res://scenes/gambling_machine/gambling_machine.tscn" id="16_ndlae"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r88tb"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ndlae"]
 texture = ExtResource("1_8qukl")
 texture_region_size = Vector2i(510, 387)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_gi8aq"]
 tile_size = Vector2i(510, 387)
-sources/0 = SubResource("TileSetAtlasSource_r88tb")
+sources/0 = SubResource("TileSetAtlasSource_ndlae")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_54q7f"]
 size = Vector2(109.59532, 69.36416)
@@ -31,32 +32,35 @@ size = Vector2(109.59532, 69.36416)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ytjxm"]
 size = Vector2(176, 853)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1yj8c"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v8d84"]
 texture = ExtResource("8_3p04p")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ndlae"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gw1l3"]
 texture = ExtResource("10_tv7cl")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v8d84"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p4se4"]
 texture = ExtResource("11_r88tb")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gw1l3"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sibr7"]
 texture = ExtResource("12_1yj8c")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_j2ofk"]
 tile_size = Vector2i(128, 128)
-sources/0 = SubResource("TileSetAtlasSource_1yj8c")
-sources/1 = SubResource("TileSetAtlasSource_ndlae")
-sources/2 = SubResource("TileSetAtlasSource_v8d84")
-sources/3 = SubResource("TileSetAtlasSource_gw1l3")
+sources/0 = SubResource("TileSetAtlasSource_v8d84")
+sources/1 = SubResource("TileSetAtlasSource_gw1l3")
+sources/2 = SubResource("TileSetAtlasSource_p4se4")
+sources/3 = SubResource("TileSetAtlasSource_sibr7")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0vxt2"]
+normal = Vector2(-0.029837456, 0.99955475)
 
 [node name="level2" type="Node2D" unique_id=34224685]
 
@@ -100,7 +104,7 @@ scale = Vector2(14.8203125, 0.265625)
 texture = ExtResource("1_fiq81")
 
 [node name="CharacterBody2D" parent="." unique_id=827617696 instance=ExtResource("2_l37oo")]
-position = Vector2(318, 677)
+position = Vector2(226, 718)
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1875725622]
 position = Vector2(22.857208, -22.856897)
@@ -186,3 +190,13 @@ texture = ExtResource("10_r88tb")
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=357478980]
 tile_map_data = PackedByteArray("AAAAAAMAAAAAAAAAAFAAAAIAAAAAAAAAAFAAAAEAAAAAAAAAAFAAAAQAAAAAAAAAAFAAAAUAAAAAAAAAAFAAAAYAAAAAAAAAAFAAAAcAAAAAAAAAAFAAAAAAAAAAAAAAAFABAAgAAAAAAAAAAAAAAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAwAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAwAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAwAAAAAAAAAPAAgAAwAAAAAAAAAPAAcAAwAAAAAAAAAPAAYAAwAAAAAAAAAPAAUAAwAAAAAAAAAPAAQAAwAAAAAAAAAPAAMAAwAAAAAAAAAPAAIAAwAAAAAAAAAPAAEAAwAAAAAAAAAPAAAAAwAAAAAAAAAOAAAAAwAAAAAAAAANAAAAAAAAAAAAADAMAAAAAwAAAAAAAAALAAAAAAAAAAAAADAKAAAAAAAAAAAAADAJAAAAAAAAAAAAADAIAAAAAAAAAAAAADAHAAAAAAAAAAAAADAGAAAAAAAAAAAAADAFAAAAAAAAAAAAADAEAAAAAAAAAAAAADADAAAAAAAAAAAAADACAAAAAAAAAAAAADABAAAAAAAAAAAAADAEAAcAAQAAAAAAAAAEAAYAAQAAAAAAAAAEAAUAAQAAAAAAAAAEAAQAAQAAAAAAAAAEAAMAAgAAAAAAADD//wkAAwAAAAAAAAAAAAkAAwAAAAAAAAABAAkAAwAAAAAAAAACAAkAAwAAAAAAAAADAAkAAwAAAAAAAAAEAAkAAwAAAAAAAAAFAAkAAwAAAAAAAAAGAAkAAwAAAAAAAAAHAAkAAwAAAAAAAAAIAAkAAwAAAAAAAAAJAAkAAwAAAAAAAAAKAAkAAwAAAAAAAAALAAkAAwAAAAAAAAAMAAkAAwAAAAAAAAANAAkAAwAAAAAAAAAOAAkAAwAAAAAAAAAPAAkAAwAAAAAAAAAQAAkAAwAAAAAAAAARAAkAAwAAAAAAAAAMAP//AwAAAAAAAAAMAAIAAgAAAAAAAAAMAAEAAQAAAAAAAAAMAAcAAQAAAAAAAAAMAAYAAQAAAAAAAAAOAAcAAAAAAAAAAGAOAAYAAAAAAAAAAGAOAAUAAAAAAAAAAGAOAAQAAAAAAAAAAGAOAAMAAAAAAAAAAGAOAAIAAAAAAAAAAGAOAAEAAAAAAAAAAGAMAAUAAgAAAAAAADA=")
 tile_set = SubResource("TileSet_j2ofk")
+
+[node name="gambling_machine" parent="." unique_id=569111137 node_paths=PackedStringArray("block") instance=ExtResource("16_ndlae")]
+position = Vector2(418, 911)
+block = NodePath("StaticBody2D")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="gambling_machine" unique_id=345407568]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gambling_machine/StaticBody2D" unique_id=804656511]
+position = Vector2(-95, -363)
+shape = SubResource("WorldBoundaryShape2D_0vxt2")

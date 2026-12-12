@@ -18,6 +18,8 @@ var current_hearts: int:# keeps sync
 	get: return Autoload.current_hearts
 	set(value): Autoload.current_hearts = value
 
+@export var can_move = true
+
 var was_drifting = false
 var is_drifting := false
 var just_started_drifting:bool
@@ -50,49 +52,49 @@ func _ready() -> void:
 	drift_right.process_material = drift_right.process_material.duplicate()
 
 func _physics_process(delta: float) -> void:
-	
-	var throttle := Input.get_action_strength("accelerate")        
-	var steer_input := Input.get_axis("left", "right")   
-	var brake := Input.get_action_strength("brake")
-	
-	
-	
-	
-	update_drift_state(throttle, steer_input, delta)
-
-	var forward_dir := Vector2.RIGHT.rotated(rotation)
-	var boosting := boost_timer > 0.0
-	if boosting:
-		boost_timer -= delta
-
-	steering(steer_input , delta, forward_dir)
-	#
-	accelerate(boosting, forward_dir, delta, throttle,brake)
-
-	
-	limit(boosting , delta)
-
-	#lateral Grip (Drift)
-	var lateral_velocity := drift(forward_dir, delta)
-	var pre_velocity = velocity          
-	move_and_slide()
-	for i in get_slide_collision_count():
-		var collision = get_slide_collision(i) #gett normal gives direction for collisions
-		velocity = pre_velocity.bounce(collision.get_normal()) * stats.bounciness
-	
-	
-	if is_drifting and not was_drifting:
-		just_started_drifting = true
-	else:
-		just_started_drifting = false
-		audio_stream_player_2d.playing = false
-	
-	if just_started_drifting and not audio_stream_player_2d.playing :
-		audio_stream_player_2d.play()
+	if can_move:
+		var throttle := Input.get_action_strength("accelerate")        
+		var steer_input := Input.get_axis("left", "right")   
+		var brake := Input.get_action_strength("brake")
 		
+		
+		
+		
+		update_drift_state(throttle, steer_input, delta)
+
+		var forward_dir := Vector2.RIGHT.rotated(rotation)
+		var boosting := boost_timer > 0.0
+		if boosting:
+			boost_timer -= delta
+
+		steering(steer_input , delta, forward_dir)
+		#
+		accelerate(boosting, forward_dir, delta, throttle,brake)
+
+		
+		limit(boosting , delta)
+
+		#lateral Grip (Drift)
+		var lateral_velocity := drift(forward_dir, delta)
+		var pre_velocity = velocity          
+		move_and_slide()
+		for i in get_slide_collision_count():
+			var collision = get_slide_collision(i) #gett normal gives direction for collisions
+			velocity = pre_velocity.bounce(collision.get_normal()) * stats.bounciness
 	
-	drift_particles(is_drifting, lateral_velocity)
-	update_animation()
+	
+		if is_drifting and not was_drifting:
+			just_started_drifting = true
+		else:
+			just_started_drifting = false
+			audio_stream_player_2d.playing = false
+		
+		if just_started_drifting and not audio_stream_player_2d.playing :
+			audio_stream_player_2d.play()
+			
+		
+		drift_particles(is_drifting, lateral_velocity)
+		update_animation()
 
 func update_drift_state(throttle: float, steer_input: float, delta: float) -> void:
 	var speed := velocity.length()
@@ -202,7 +204,7 @@ func drift_particles(drifting: bool, lateral_velocity: Vector2) -> void:
 		(drift_right.process_material as ParticleProcessMaterial).color = col
 
 func add_hearts(amount: int):
-	current_hearts = mini(current_hearts + amount, Autoload.max_hearts)
+	current_hearts = mini(current_hearts + amount, 9)
 
 func subtract_hearts(amount: int) -> bool:
 	current_hearts = maxi(current_hearts - amount, 0)
@@ -248,3 +250,11 @@ func update_animation() -> void:
 func _on_gpu_particles_2d_finished() -> void:
 	Engine.time_scale = 1
 	died.emit()
+
+
+func sieze_movement(sieze= true):
+	if can_move and sieze:
+		can_move = false
+	elif not can_move and not sieze:
+		can_move = true
+	
