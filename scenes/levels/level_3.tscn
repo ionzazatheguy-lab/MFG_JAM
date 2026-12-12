@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://c3mq2qhok3g5p" path="res://scenes/levels/level_4.tscn" id="10_qi5uv"]
 [ext_resource type="PackedScene" uid="uid://0tyh3pk4oxil" path="res://scenes/level_changer/level_changer_sprite.tscn" id="10_vmg1d"]
 [ext_resource type="PackedScene" uid="uid://cuebjaor6x56j" path="res://scenes/obstacle/obstacle.tscn" id="11_n6eey"]
+[ext_resource type="PackedScene" uid="uid://of43hn6qxu3q" path="res://scenes/gambling_machine/gambling_machine.tscn" id="13_f6egh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1nwmf"]
 texture = ExtResource("1_2bnyt")
@@ -51,6 +52,9 @@ sources/3 = SubResource("TileSetAtlasSource_jql0x")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qxf0c"]
 size = Vector2(137.12675, 195.9748)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dmmso"]
+normal = Vector2(0, 1)
 
 [node name="level_3" type="Node2D" unique_id=637409798]
 
@@ -116,3 +120,13 @@ scale = Vector2(1.0310146, 0.89719397)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1333780525]
 build_mode = 1
 polygon = PackedVector2Array(-1, 1153, 511, 1153, 511, 769, 257, 769, 259, 258, 384, 258, 383, 642, 639, 641, 639, 1153, 1281, 1155, 1280, 255, 1403, 258, 1405, 1152, 1666, 1152, 1668, 896, 1791, 896, 1791, 1149, 2043, 1152, 2046, -7, 1791, -1, 1788, 641, 1665, 636, 1667, -6, 764, 0, 765, 259, 1022, 258, 1023, 894, 897, 893, 897, 379, 640, 383, 639, 1, -5, -1, -1, 1139, -52, 1165, -160, -326, 2615, -170, 2433, 1584, 36, 1365)
+
+[node name="gambling_machine" parent="." unique_id=569111137 node_paths=PackedStringArray("block") instance=ExtResource("13_f6egh")]
+position = Vector2(439, 986)
+block = NodePath("StaticBody2D")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="gambling_machine" unique_id=572323498]
+position = Vector2(-330, -272)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gambling_machine/StaticBody2D" unique_id=887478911]
+shape = SubResource("WorldBoundaryShape2D_dmmso")

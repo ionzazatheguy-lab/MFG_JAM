@@ -151,9 +151,6 @@ animations = [{
 "speed": 40.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_2tkku"]
-radius = 81.49847
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_k7oyt"]
 radius = 181.02486
 
@@ -162,11 +159,9 @@ scale = Vector2(0.25, 0.25)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=159060302]
 sprite_frames = SubResource("SpriteFrames_0d4cy")
-aautoplay = "default"
 frame_progress = 0.9075293
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2044176276]
-shape = SubResource("CircleShape2D_2tkku")
 
 [node name="killzone" parent="." unique_id=872733444 instance=ExtResource("2_dgwo2")]
 

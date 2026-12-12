@@ -29,8 +29,8 @@ func _ready() -> void:
 	slot_scroll_timer.one_shot = true
 	
 	bet1.tooltip_text = "opens the block"
-	bet2.tooltip_text = "opens the block + 50% chance to get 2 hearts back"
-	bet3.tooltip_text = "opens the block + 25% chance to get 5 hearts"
+	bet2.tooltip_text = "opens the block + 50% chance to get your 2 tyres back"
+	bet3.tooltip_text = "opens the block + 35% chance to get 5 tyres (9 maximum tyres)"
 	
 	# else space presses the button too and it gets weird
 	bet1.focus_mode = Control.FOCUS_NONE
@@ -112,10 +112,10 @@ func crank(car):
 	
 	var won := 0
 	if bet == 2:
-		if randf() < 0.5:
+		if randf() < 0.55:
 			won = 2
 	elif bet == 3:
-		if randf() < 0.25:
+		if randf() < 0.35:
 			won = 5
 			
 	car.add_hearts(won)
