@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://chsjuwmfx4opm" path="res://Assets/Map assets/wall block.png" id="7_ppjov"]
 [ext_resource type="PackedScene" uid="uid://dgoeauj5wa8pd" path="res://scenes/level_changer/level_changer.tscn" id="8_pafwe"]
 [ext_resource type="PackedScene" uid="uid://0tyh3pk4oxil" path="res://scenes/level_changer/level_changer_sprite.tscn" id="9_gf2l7"]
-[ext_resource type="PackedScene" uid="uid://iuer6ubvqtxa" path="res://scenes/levels/level_7.tscn" id="10_4wfvb"]
+[ext_resource type="PackedScene" uid="uid://bxr4avhj617mg" path="res://scenes/levels/level_9.tscn" id="10_4wfvb"]
 [ext_resource type="PackedScene" uid="uid://46o3xqsnlpct" path="res://projectile.tscn" id="11_tqv5a"]
 [ext_resource type="PackedScene" uid="uid://cuebjaor6x56j" path="res://scenes/obstacle/obstacle.tscn" id="12_ppjov"]
 
@@ -152,7 +152,8 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAA
 tile_set = SubResource("TileSet_xt2o7")
 
 [node name="CharacterBody2D" parent="." unique_id=827617696 instance=ExtResource("2_m5qie")]
-position = Vector2(318, 677)
+position = Vector2(223, 1411)
+rotation = -1.6025963
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=148135920]
 position = Vector2(22.857208, -22.856897)

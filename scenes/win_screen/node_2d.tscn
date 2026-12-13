@@ -1,0 +1,127 @@
+[gd_scene format=4 uid="uid://dvfyp7qro23nh"]
+
+[ext_resource type="Script" uid="uid://cgwjmw5g6d6dr" path="res://scenes/win_screen/node_2d.gd" id="1_yssha"]
+[ext_resource type="PackedScene" uid="uid://b5il1opmjhout" path="res://scenes/car/car.tscn" id="2_r5on6"]
+[ext_resource type="PackedScene" uid="uid://dg0ugw7vw4wu" path="res://scenes/ui/ui.tscn" id="3_kwk2g"]
+[ext_resource type="Texture2D" uid="uid://bsf8jschtiidf" path="res://Assets/Map assets/Wall.png" id="4_v3mx2"]
+[ext_resource type="Texture2D" uid="uid://c4u27dbrnx14d" path="res://Assets/Map assets/wall two sided.png" id="5_78ofj"]
+[ext_resource type="Texture2D" uid="uid://boduruw7dbll4" path="res://Assets/Map assets/wall three sided.png" id="6_vfb1k"]
+[ext_resource type="Texture2D" uid="uid://chsjuwmfx4opm" path="res://Assets/Map assets/wall block.png" id="7_ij0w8"]
+[ext_resource type="Texture2D" uid="uid://dlnej4ybg66j8" path="res://Assets/Map assets/flooring.jpg" id="8_8pge0"]
+[ext_resource type="Script" uid="uid://blcy6yygqvgxi" path="res://scenes/menu/menu.gd" id="9_7ucjy"]
+[ext_resource type="PackedScene" uid="uid://ccqi44o17njdy" path="res://scenes/menu/menu.tscn" id="10_niwfu"]
+[ext_resource type="FontFile" uid="uid://cyxoldv616h6s" path="res://Assets/fonts/Rubik_Bubbles/RubikBubbles-Regular.ttf" id="11_56lbk"]
+[ext_resource type="AudioStream" uid="uid://bnc64jrvuc042" path="res://scenes/win_screen/freesound_community-winsquare-6993.mp3" id="12_3glco"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x35nn"]
+texture = ExtResource("4_v3mx2")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jjs3w"]
+texture = ExtResource("5_78ofj")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r21a7"]
+texture = ExtResource("6_vfb1k")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_32vs6"]
+texture = ExtResource("7_ij0w8")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_8pl3a"]
+tile_size = Vector2i(128, 128)
+sources/0 = SubResource("TileSetAtlasSource_x35nn")
+sources/1 = SubResource("TileSetAtlasSource_jjs3w")
+sources/2 = SubResource("TileSetAtlasSource_r21a7")
+sources/3 = SubResource("TileSetAtlasSource_32vs6")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h6fam"]
+texture = ExtResource("8_8pge0")
+texture_region_size = Vector2i(510, 387)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_milau"]
+tile_size = Vector2i(510, 387)
+sources/0 = SubResource("TileSetAtlasSource_h6fam")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jf3ef"]
+bg_color = Color(0.84313726, 0.64705884, 0, 0)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+expand_margin_left = 20.0
+expand_margin_right = 20.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aahck"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yovnw"]
+bg_color = Color(0.84313726, 0.64705884, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+expand_margin_left = 20.0
+expand_margin_right = 20.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ndvta"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nbknh"]
+
+[node name="Node2D" type="Node2D" unique_id=812436831]
+script = ExtResource("1_yssha")
+
+[node name="CharacterBody2D" parent="." unique_id=827617696 instance=ExtResource("2_r5on6")]
+position = Vector2(1018.99994, 589)
+can_move = false
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1210234536]
+position = Vector2(22.857208, -22.856897)
+scale = Vector2(2.8571427, 2.8571427)
+limit_smoothed = true
+
+[node name="ui" parent="." unique_id=1772461738 groups=["ui"] instance=ExtResource("3_kwk2g")]
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1298353879]
+tile_map_data = PackedByteArray("AAAAAAMAAAAAAAAAAFAAAAIAAAAAAAAAAFAAAAEAAAAAAAAAAFAAAAQAAAAAAAAAAFAAAAUAAAAAAAAAAFAAAAYAAAAAAAAAAFAAAAcAAAAAAAAAAFAAAAAAAAAAAAAAAFABAAgAAAAAAAAAAAAAAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAwAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAwAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAwAAAAAAAAAPAAgAAwAAAAAAAAAPAAcAAwAAAAAAAAAPAAYAAwAAAAAAAAAPAAUAAwAAAAAAAAAPAAQAAwAAAAAAAAAPAAMAAwAAAAAAAAAPAAIAAwAAAAAAAAAPAAEAAwAAAAAAAAAPAAAAAwAAAAAAAAAOAAAAAwAAAAAAAAANAAAAAAAAAAAAADAMAAAAAwAAAAAAAAALAAAAAAAAAAAAADAKAAAAAAAAAAAAADAJAAAAAAAAAAAAADAIAAAAAAAAAAAAADAHAAAAAAAAAAAAADAGAAAAAAAAAAAAADAFAAAAAAAAAAAAADAEAAAAAAAAAAAAADADAAAAAAAAAAAAADACAAAAAAAAAAAAADABAAAAAAAAAAAAADAEAAcAAQAAAAAAAAAEAAYAAQAAAAAAAAAEAAUAAQAAAAAAAAAEAAQAAQAAAAAAAAAEAAMAAgAAAAAAADD//wkAAwAAAAAAAAAAAAkAAwAAAAAAAAABAAkAAwAAAAAAAAACAAkAAwAAAAAAAAADAAkAAwAAAAAAAAAEAAkAAwAAAAAAAAAFAAkAAwAAAAAAAAAGAAkAAwAAAAAAAAAHAAkAAwAAAAAAAAAIAAkAAwAAAAAAAAAJAAkAAwAAAAAAAAAKAAkAAwAAAAAAAAALAAkAAwAAAAAAAAAMAAkAAwAAAAAAAAANAAkAAwAAAAAAAAAOAAkAAwAAAAAAAAAPAAkAAwAAAAAAAAAQAAkAAwAAAAAAAAARAAkAAwAAAAAAAAAMAP//AwAAAAAAAAAMAAIAAgAAAAAAAAAMAAEAAQAAAAAAAAAMAAcAAQAAAAAAAAAMAAYAAQAAAAAAAAAOAAcAAAAAAAAAAGAOAAYAAAAAAAAAAGAOAAUAAAAAAAAAAGAOAAQAAAAAAAAAAGAOAAMAAAAAAAAAAGAOAAIAAAAAAAAAAGAOAAEAAAAAAAAAAGAMAAUAAgAAAAAAADA=")
+tile_set = SubResource("TileSet_8pl3a")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1606598756]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAACAAIAAAAAAAAAAAACAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAABAAEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_milau")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=573949251]
+script = ExtResource("9_7ucjy")
+level_1 = ExtResource("10_niwfu")
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=1456938015]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_top = 175.0
+offset_right = 315.0
+offset_bottom = 301.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("11_56lbk")
+theme_override_font_sizes/font_size = 105
+theme_override_styles/normal = SubResource("StyleBoxFlat_jf3ef")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_aahck")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yovnw")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ndvta")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_nbknh")
+text = "YOU WON"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1909901337]
+stream = ExtResource("12_3glco")
+volume_db = 4.643
+
+[connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer" method="_on_button_pressed"]

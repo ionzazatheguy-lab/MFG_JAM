@@ -37,6 +37,7 @@ var is_dead := false
 signal died
 
 func _ready() -> void:
+	
 	stats = stats.duplicate()
 	base_max_speed = stats.max_speed
 	base_friction = stats.friction	

@@ -2,23 +2,28 @@
 
 [ext_resource type="Script" uid="uid://dwiietjp32lo8" path="res://scenes/upgrade_area/upgrade_area.gd" id="1_p6wkw"]
 [ext_resource type="Resource" uid="uid://dmoi6ic6cyij1" path="res://resources/car_stats/base_stats.tres" id="2_lewjt"]
-[ext_resource type="Texture2D" uid="uid://cg1jr00vdlpc2" path="res://icon.svg" id="3_b1hal"]
+[ext_resource type="Texture2D" uid="uid://dou5uxpclsn16" path="res://Assets/upgrade_degrade/Untitled121_20261212204005.png" id="3_b1hal"]
+[ext_resource type="Texture2D" uid="uid://c1yxvp0ldnoq1" path="res://Assets/upgrade_degrade/Untitled121_20261212203419.png" id="4_660m1"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_54q7f"]
-size = Vector2(1702, 483)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pafwe"]
+radius = 242.0
+height = 534.0
 
 [node name="upgrade_area" type="Area2D" unique_id=239713562]
 script = ExtResource("1_p6wkw")
 stats = ExtResource("2_lewjt")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1985377548]
-position = Vector2(786, 27.5)
-shape = SubResource("RectangleShape2D_54q7f")
-
-[node name="Icon" type="Sprite2D" parent="." unique_id=756921550]
-position = Vector2(786, 23.499992)
-scale = Vector2(13.28125, 3.8046873)
+[node name="white" type="Sprite2D" parent="." unique_id=498032960]
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("3_b1hal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1985377548]
+position = Vector2(51, -25)
+shape = SubResource("CapsuleShape2D_pafwe")
+
+[node name="red" type="Sprite2D" parent="." unique_id=2075397175]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_660m1")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

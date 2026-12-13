@@ -6,6 +6,18 @@ var current_hearts: int = -1
 var max_hearts: int = -1
 var is_reloading := false
 
+var bg_song:AudioStreamMP3  = preload("res://scenes/win_screen/nocopyrightsound633-arcade-beat-323176.mp3")
+var music_player := AudioStreamPlayer.new()
+
+func _ready() -> void:
+	music_player.volume_db = -15
+	
+	bg_song.loop = true
+	music_player.stream = bg_song
+	add_child(music_player)
+	music_player.play()
+	
+
 func reset_hearts() -> void:
 	current_hearts = -1
 	max_hearts = -1
