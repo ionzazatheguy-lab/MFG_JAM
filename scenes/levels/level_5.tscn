@@ -53,6 +53,92 @@ sources/3 = SubResource("TileSetAtlasSource_r3huh")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onxnm"]
 size = Vector2(111, 166)
 
+[sub_resource type="Animation" id="Animation_5ke18"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("projectile:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(743, 2009)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("projectile3:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1333, 2015)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("projectile2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1033, 1597)]
+}
+
+[sub_resource type="Animation" id="Animation_j14br"]
+resource_name = "new_animation"
+length = 1.5333333
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("projectile:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.02, 1.48),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(743, 2009), Vector2(743, 1600)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("projectile3:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.02, 1.48),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1333, 2015), Vector2(1333, 1606)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("projectile2:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.02, 1.48),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1033, 1597), Vector2(1033, 2017)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0y7y4"]
+_data = {
+&"RESET": SubResource("Animation_5ke18"),
+&"new_animation": SubResource("Animation_j14br")
+}
+
 [node name="level_5" type="Node2D" unique_id=1167099307]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1334481329]
@@ -108,10 +194,9 @@ scale = Vector2(1.9999999, 1.9999999)
 position = Vector2(1563, 482)
 scale = Vector2(2, 2)
 
-[node name="Lvl5" type="Sprite2D" parent="." unique_id=1769310822]
-position = Vector2(2128, 545)
-rotation = 1.5707964
-scale = Vector2(2.075, 2.175)
+[node name="Lvl5" type="Sprite2D" parent="ui" unique_id=1769310822]
+position = Vector2(1843, 38)
+scale = Vector2(2, 2.096)
 texture = ExtResource("11_dwyms")
 
 [node name="projectile" parent="." unique_id=1302387436 instance=ExtResource("12_6xwso")]
@@ -173,3 +258,7 @@ position = Vector2(1259, 362.99997)
 rotation = 0.010918677
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=664467899]
+libraries/ = SubResource("AnimationLibrary_0y7y4")
+autoplay = &"new_animation"
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1507669913]
