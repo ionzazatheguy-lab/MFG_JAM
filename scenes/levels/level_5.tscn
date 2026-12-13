@@ -139,6 +139,92 @@ _data = {
 &"new_animation": SubResource("Animation_j14br")
 }
 
+[sub_resource type="Animation" id="Animation_0y7y4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("projectile5:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(769, -837)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("projectile6:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1264, -840)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("projectile4:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1033, -436)]
+}
+
+[sub_resource type="Animation" id="Animation_gruok"]
+resource_name = "new_animation"
+length = 1.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("projectile5:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.49),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(769, -837), Vector2(449, -480)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("projectile6:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.49),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1264, -840), Vector2(1612, -441)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("projectile4:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.49),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1033, -436), Vector2(1033, -867)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h717f"]
+_data = {
+&"RESET": SubResource("Animation_0y7y4"),
+&"new_animation": SubResource("Animation_gruok")
+}
+
 [node name="level_5" type="Node2D" unique_id=1167099307]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1334481329]
@@ -262,3 +348,5 @@ libraries/ = SubResource("AnimationLibrary_0y7y4")
 autoplay = &"new_animation"
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1507669913]
+libraries/ = SubResource("AnimationLibrary_h717f")
+autoplay = &"new_animation"

@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://chsjuwmfx4opm" path="res://Assets/Map assets/wall block.png" id="7_ppjov"]
 [ext_resource type="PackedScene" uid="uid://dgoeauj5wa8pd" path="res://scenes/level_changer/level_changer.tscn" id="8_pafwe"]
 [ext_resource type="PackedScene" uid="uid://0tyh3pk4oxil" path="res://scenes/level_changer/level_changer_sprite.tscn" id="9_gf2l7"]
+[ext_resource type="PackedScene" uid="uid://iuer6ubvqtxa" path="res://scenes/levels/level_7.tscn" id="10_4wfvb"]
 [ext_resource type="PackedScene" uid="uid://46o3xqsnlpct" path="res://projectile.tscn" id="11_tqv5a"]
 [ext_resource type="PackedScene" uid="uid://cuebjaor6x56j" path="res://scenes/obstacle/obstacle.tscn" id="12_ppjov"]
 
@@ -52,6 +53,98 @@ sources/3 = SubResource("TileSetAtlasSource_r3huh")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5ke18"]
 size = Vector2(168, 98.5)
 
+[sub_resource type="Animation" id="Animation_uwlxl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("projectile2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1060, 1599)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("projectile4:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1794, 504)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("projectile3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1231, 1089)]
+}
+
+[sub_resource type="Animation" id="Animation_4wfvb"]
+resource_name = "new_animation"
+length = 1.0333333
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("projectile2:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1060, 1599), Vector2(1060, 1100)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("projectile4:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1794, 504), Vector2(1794, 5)]
+}
+
+[sub_resource type="Animation" id="Animation_tqv5a"]
+resource_name = "new_animation_2"
+length = 0.9
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("projectile3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1231, 1089), Vector2(1720, 1089)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ppjov"]
+_data = {
+&"RESET": SubResource("Animation_uwlxl"),
+&"new_animation": SubResource("Animation_4wfvb"),
+&"new_animation_2": SubResource("Animation_tqv5a")
+}
+
 [node name="level_6" type="Node2D" unique_id=439125369]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1984908406]
@@ -81,6 +174,7 @@ tile_set = SubResource("TileSet_lc5pf")
 
 [node name="level_changer" parent="." unique_id=1015946482 node_paths=PackedStringArray("ui_node") instance=ExtResource("8_pafwe")]
 position = Vector2(1710, 439)
+level = ExtResource("10_4wfvb")
 ui_node = NodePath("../ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="level_changer" unique_id=329046108]
@@ -111,3 +205,11 @@ scale = Vector2(1.5307171, 1.5307174)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=970857565]
 build_mode = 1
 polygon = PackedVector2Array(15, 1523, 379, 1541, 401, 389, 628, 384, 644, 1532, 1670, 1541, 1668, 388, 1917, 389, 1927, 1541, 2563, 1541, 2559, -11, 2176, 6, 2174, 1151, 2050, 1148, 2038, 4, 1287, 1, 1283, 1149, 1030, 1149, 1020, -11, 504, -13, -12, -7)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=930833028]
+libraries/ = SubResource("AnimationLibrary_ppjov")
+autoplay = &"new_animation"
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1033093330]
+libraries/ = SubResource("AnimationLibrary_ppjov")
+autoplay = &"new_animation_2"
