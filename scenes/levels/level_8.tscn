@@ -243,6 +243,13 @@ position = Vector2(363, -83)
 position = Vector2(132, -305)
 shape = SubResource("RectangleShape2D_kk2ik")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1129549120]
+position = Vector2(11504, 884)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=16279207]
+build_mode = 1
+polygon = PackedVector2Array(-11504, 275, 1757, 274, 1765, -883, -11507, -883)
+
 [node name="obstacle10" parent="." unique_id=257985135 instance=ExtResource("13_vsqe1")]
 position = Vector2(2028.9375, 691.5)
 
