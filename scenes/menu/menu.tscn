@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://ccqi44o17njdy"]
 
-[ext_resource type="PackedScene" uid="uid://b5il1opmjhout" path="res://scenes/car/car.tscn" id="1_3y2rt"]
 [ext_resource type="PackedScene" uid="uid://dg0ugw7vw4wu" path="res://scenes/ui/ui.tscn" id="2_t0a87"]
 [ext_resource type="Texture2D" uid="uid://bsf8jschtiidf" path="res://Assets/Map assets/Wall.png" id="3_qo0fc"]
 [ext_resource type="Texture2D" uid="uid://c4u27dbrnx14d" path="res://Assets/Map assets/wall two sided.png" id="4_k48pe"]
@@ -10,6 +9,8 @@
 [ext_resource type="Script" uid="uid://blcy6yygqvgxi" path="res://scenes/menu/menu.gd" id="8_k48pe"]
 [ext_resource type="FontFile" uid="uid://cyxoldv616h6s" path="res://Assets/fonts/Rubik_Bubbles/RubikBubbles-Regular.ttf" id="8_t0a87"]
 [ext_resource type="PackedScene" uid="uid://tsxwoqwk3ao2" path="res://scenes/levels/level_1.tscn" id="9_f2fum"]
+[ext_resource type="PackedScene" uid="uid://cuebjaor6x56j" path="res://scenes/obstacle/obstacle.tscn" id="10_f2fum"]
+[ext_resource type="Texture2D" uid="uid://btgr1vwakncp0" path="res://Assets/Map assets/Untitled126_20261214141251.png" id="11_kaijy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rcuxh"]
 texture = ExtResource("3_qo0fc")
@@ -73,15 +74,6 @@ expand_margin_right = 20.0
 
 [node name="menu" type="Node2D" unique_id=506412216]
 
-[node name="CharacterBody2D" parent="." unique_id=827617696 instance=ExtResource("1_3y2rt")]
-position = Vector2(1018.99994, 589)
-can_move = false
-
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1369997470]
-position = Vector2(22.857208, -22.856897)
-scale = Vector2(2.8571427, 2.8571427)
-limit_smoothed = true
-
 [node name="ui" parent="." unique_id=1772461738 groups=["ui"] instance=ExtResource("2_t0a87")]
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=495789436]
@@ -102,10 +94,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -30.0
-offset_top = 213.0
-offset_right = 30.0
-offset_bottom = 244.0
+offset_left = -93.0
+offset_top = 320.0
+offset_right = 191.0
+offset_bottom = 446.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("8_t0a87")
@@ -116,5 +108,11 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_t2e6u")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_qo0fc")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_k48pe")
 text = "PLAY"
+
+[node name="obstacle3" parent="." unique_id=257985135 instance=ExtResource("10_f2fum")]
+position = Vector2(1011, 578.00006)
+rotation = 0.0039403965
+scale = Vector2(1.1226833, 1.0714263)
+texture = ExtResource("11_kaijy")
 
 [connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer" method="_on_button_pressed"]
