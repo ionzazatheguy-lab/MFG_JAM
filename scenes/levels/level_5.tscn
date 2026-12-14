@@ -108,10 +108,17 @@ scale = Vector2(1.9999999, 1.9999999)
 position = Vector2(1563, 482)
 scale = Vector2(2, 2)
 
+<<<<<<< Updated upstream
 [node name="Lvl5" type="Sprite2D" parent="." unique_id=1769310822]
 position = Vector2(2128, 545)
 rotation = 1.5707964
 scale = Vector2(2.075, 2.175)
+=======
+[node name="Lvl5" type="Sprite2D" parent="ui" unique_id=1769310822]
+position = Vector2(2106, 553)
+rotation = 1.5707964
+scale = Vector2(2, 2.096)
+>>>>>>> Stashed changes
 texture = ExtResource("11_dwyms")
 
 [node name="projectile" parent="." unique_id=1302387436 instance=ExtResource("12_6xwso")]

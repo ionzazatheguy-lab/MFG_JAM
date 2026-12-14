@@ -10,7 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://chsjuwmfx4opm" path="res://Assets/Map assets/wall block.png" id="7_dfn7m"]
 [ext_resource type="PackedScene" uid="uid://dgoeauj5wa8pd" path="res://scenes/level_changer/level_changer.tscn" id="8_8rm7r"]
 [ext_resource type="PackedScene" uid="uid://0tyh3pk4oxil" path="res://scenes/level_changer/level_changer_sprite.tscn" id="9_c64tk"]
+<<<<<<< Updated upstream
 [ext_resource type="PackedScene" uid="uid://bb75cfokmnaft" path="res://scenes/levels/level_8.tscn" id="9_q0wsq"]
+=======
+[ext_resource type="PackedScene" uid="uid://drpg1cexdsc0j" path="res://scenes/levels/level_10.tscn" id="9_q0wsq"]
+[ext_resource type="Texture2D" uid="uid://cp1p8igcb8ifl" path="res://Assets/level_names/lvl7.png" id="11_ivh0c"]
+[ext_resource type="PackedScene" uid="uid://c7os8pm0krte3" path="res://scenes/upgrade_area/upgrade_area.tscn" id="12_wreli"]
+[ext_resource type="PackedScene" uid="uid://cuebjaor6x56j" path="res://scenes/obstacle/obstacle.tscn" id="13_ymk4h"]
+[ext_resource type="PackedScene" uid="uid://of43hn6qxu3q" path="res://scenes/gambling_machine/gambling_machine.tscn" id="14_st48t"]
+>>>>>>> Stashed changes
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vq5n0"]
 texture = ExtResource("1_sjq8i")
@@ -20,6 +28,9 @@ texture_region_size = Vector2i(510, 387)
 [sub_resource type="TileSet" id="TileSet_xt2o7"]
 tile_size = Vector2i(510, 387)
 sources/0 = SubResource("TileSetAtlasSource_vq5n0")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f2fum"]
+size = Vector2(102, 252.75)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_beuva"]
 texture = ExtResource("4_wreli")
@@ -48,24 +59,35 @@ sources/1 = SubResource("TileSetAtlasSource_05se8")
 sources/2 = SubResource("TileSetAtlasSource_12cdj")
 sources/3 = SubResource("TileSetAtlasSource_r3huh")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dfn7m"]
+size = Vector2(136, 404)
+
 [node name="level_7" type="Node2D" unique_id=2124114130]
 
+<<<<<<< Updated upstream
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=120732706]
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAACAAIAAAAAAAAAAAACAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAABAAEAAAAAAAAAAAA=")
+=======
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=348913212]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAACAAIAAAAAAAAAAAACAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAABAAEAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAP//AAAAAAAAAAADAP//AAAAAAAAAAACAP//AAAAAAAAAAABAP//AAAAAAAAAAAAAP//AAAAAAAAAAD/////AAAAAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAD//wIAAAAAAAAAAAD//wMAAAAAAAAAAAA=")
+>>>>>>> Stashed changes
 tile_set = SubResource("TileSet_xt2o7")
 
 [node name="CharacterBody2D" parent="." unique_id=827617696 instance=ExtResource("2_q0wsq")]
-position = Vector2(318, 677)
+position = Vector2(-370.99997, 1377)
+rotation = -1.5707964
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1173949962]
 position = Vector2(22.857208, -22.856897)
-scale = Vector2(2.8571427, 2.8571427)
+scale = Vector2(-5.382005, -231.58527)
+zoom = Vector2(3, 3)
 limit_smoothed = true
 position_smoothing_enabled = true
 rotation_smoothing_enabled = true
 
 [node name="ui" parent="." unique_id=1772461738 groups=["ui"] instance=ExtResource("3_ivh0c")]
 
+<<<<<<< Updated upstream
 [node name="Untitled12220261211145108" type="Sprite2D" parent="ui" unique_id=761794339]
 position = Vector2(1565, 500)
 scale = Vector2(2, 2)
@@ -82,8 +104,93 @@ ui_node = NodePath("../ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="level_changer" unique_id=2108896209]
 position = Vector2(31, 76.5)
+=======
+[node name="level_changer" parent="." unique_id=1015946482 instance=ExtResource("8_8rm7r")]
+position = Vector2(1710, 439)
+level = ExtResource("9_q0wsq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="level_changer" unique_id=1402684206]
+position = Vector2(402, 475.375)
+shape = SubResource("RectangleShape2D_f2fum")
+>>>>>>> Stashed changes
 
 [node name="level_changer_sprite" parent="level_changer" unique_id=1317165550 instance=ExtResource("9_c64tk")]
-position = Vector2(-308.00012, -180)
+position = Vector2(80.00006, 188.00003)
 rotation = 1.5430604
 scale = Vector2(1.9999999, 1.9999999)
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1353901545]
+tile_map_data = PackedByteArray("AAD+/woAAwAAAAAAAAD+/wkAAwAAAAAAAAD+/wsAAwAAAAAAAAD+/wgAAwAAAAAAAAD+/wcAAwAAAAAAAAD//wcAAwAAAAAAAAAAAAcAAwAAAAAAAAAAAAgAAwAAAAAAAAAAAAkAAwAAAAAAAAABAAkAAwAAAAAAAAACAAkAAwAAAAAAAAADAAkAAwAAAAAAAAADAAgAAwAAAAAAAAADAAcAAwAAAAAAAAADAAYAAwAAAAAAAAADAAUAAwAAAAAAAAADAAQAAwAAAAAAAAAAAAQAAwAAAAAAAAAAAAMAAwAAAAAAAAAAAAIAAwAAAAAAAAAAAAEAAwAAAAAAAAABAAEAAwAAAAAAAAACAAEAAwAAAAAAAAADAAEAAwAAAAAAAAAEAAEAAwAAAAAAAAAFAAEAAwAAAAAAAAAFAAIAAwAAAAAAAAAFAAMAAwAAAAAAAAAGAAMAAwAAAAAAAAAHAAMAAwAAAAAAAAAIAAMAAwAAAAAAAAAIAAIAAwAAAAAAAAD9/wAAAwAAAAAAAAD9/wEAAwAAAAAAAAD9/wIAAwAAAAAAAAD9/wMAAwAAAAAAAAD9/wQAAwAAAAAAAAD9////AwAAAAAAAAD9//7/AwAAAAAAAAD+//7/AwAAAAAAAAD///7/AwAAAAAAAAAAAP7/AwAAAAAAAAABAP7/AwAAAAAAAAACAP7/AwAAAAAAAAADAP7/AwAAAAAAAAAGAAYAAwAAAAAAAAAGAAcAAwAAAAAAAAAGAAgAAwAAAAAAAAAGAAkAAwAAAAAAAAAGAAoAAwAAAAAAAAAGAAsAAwAAAAAAAAAHAAcAAwAAAAAAAAAIAAcAAwAAAAAAAAAJAAcAAwAAAAAAAAAKAAcAAwAAAAAAAAAKAAgAAwAAAAAAAAAKAAkAAwAAAAAAAAAKAAoAAwAAAAAAAAAJAAoAAwAAAAAAAAAIAAEAAwAAAAAAAAAIAAAAAwAAAAAAAAAIAP//AwAAAAAAAAAHAP//AwAAAAAAAAALAAEAAwAAAAAAAAAMAAEAAwAAAAAAAAAMAAIAAwAAAAAAAAAMAAMAAwAAAAAAAAAMAAQAAwAAAAAAAAAMAAUAAwAAAAAAAAALAAUAAwAAAAAAAAAQAAYAAwAAAAAAAAAQAAcAAwAAAAAAAAAQAAgAAwAAAAAAAAAQAAkAAwAAAAAAAAAPAAkAAwAAAAAAAAAPAAoAAwAAAAAAAAAOAAoAAwAAAAAAAAANAAoAAwAAAAAAAAAMAAoAAwAAAAAAAAAMAAsAAwAAAAAAAAARAAYAAwAAAAAAAAAMAAAAAwAAAAAAAAAMAP//AwAAAAAAAAAMAP7/AwAAAAAAAAANAAAAAwAAAAAAAAAOAAAAAwAAAAAAAAAPAAAAAwAAAAAAAAAQAAAAAwAAAAAAAAARAAAAAwAAAAAAAAAMAP3/AwAAAAAAAAAIAP7/AwAAAAAAAAAIAP3/AwAAAAAAAAAIAPz/AwAAAAAAAAD+/wwAAwAAAAAAAAAGAAwAAwAAAAAAAAAMAAwAAwAAAAAAAAAMAPz/AwAAAAAAAAADAP//AwAAAAAAAAADAAAAAwAAAAAAAAA=")
+tile_set = SubResource("TileSet_lc5pf")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1778224901]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=335427699]
+build_mode = 1
+polygon = PackedVector2Array(-513, 1543, -252, 1546, -255, 895, 127, 896, 127, 1154, 381, 1154, 381, 515, 509, 511, 512, 1279, 1, 1281, 0, 1024, -129, 1024, -130, 1545, 776.2369, 1544.3235, 767, 769, 895, 767, 897, 895, 1406, 897, 1406, 1406, 1153, 1406, 1152, 1280, 1282, 1276, 1280, 1023, 896, 1021, 897, 1546, 1536, 1547, 1536, 1280, 1920, 1280, 1920, 1152, 2048, 1152, 2047, 767, 2303, 768, 2306, 897, 2303, 768, 2047, 767, 2048, 896, 2176, 896, 2175, 1282, 2047, 1280, 2048, 1405, 1663, 1407, 1664, 1548, 2549, 1543, 2559, -396, 1662.9822, -390.7516, 1663, 1, 2303, 1, 2304, 129, 1663, 132, 1663, 767, 1413, 773, 1412, 643, 1536, 641, 1538, 257, 1411, 253, 1406, 132, 1534, 131, 1535, -389, 1152, -387, 1151, 512, 641, 512, 640, 255, 128, 255, 128, 640, 0, 639, 0, 129, 385, 129, 384, -128, -258, -128, -257, 640, -384, 640, -384, -256, 511, -257, 512, 128, 768, 127, 767, 385, 1025, 385, 1025, 3, 897, 1, 896, -127, 1024, -127, 1023, -386, -514, -378)
+
+[node name="Untitled12220261211145233" type="Sprite2D" parent="." unique_id=1304243005]
+position = Vector2(2088.0002, 834.99994)
+rotation = -1.5707964
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("11_ivh0c")
+
+[node name="upgrade_area2" parent="." unique_id=239713562 instance=ExtResource("12_wreli")]
+position = Vector2(1271.9999, 195)
+scale = Vector2(0.34366563, 0.43994838)
+state_changer = false
+add_to_movement = true
+speed_boost = 200.0
+boost_time = 0.75
+
+[node name="upgrade_area3" parent="." unique_id=1113024139 instance=ExtResource("12_wreli")]
+position = Vector2(217, 760)
+scale = Vector2(0.34366563, 0.43994838)
+state_changer = false
+add_to_movement = true
+speed_boost = 200.0
+boost_time = 0.75
+
+[node name="upgrade_area4" parent="." unique_id=8925391 instance=ExtResource("12_wreli")]
+position = Vector2(989, 1395)
+scale = Vector2(0.34366563, 0.43994838)
+state_changer = false
+add_to_movement = true
+speed_boost = 200.0
+boost_time = 0.75
+
+[node name="upgrade_area5" parent="." unique_id=996903095 instance=ExtResource("12_wreli")]
+position = Vector2(2420, 709)
+scale = Vector2(0.34366563, 0.43994838)
+state_changer = false
+add_to_movement = true
+speed_boost = 200.0
+boost_time = 0.75
+
+[node name="obstacle5" parent="." unique_id=257985135 instance=ExtResource("13_ymk4h")]
+position = Vector2(2004.9999, -194)
+rotation = 3.1415925
+scale = Vector2(1.1899197, 1.1396351)
+
+[node name="obstacle4" parent="." unique_id=765807713 instance=ExtResource("13_ymk4h")]
+position = Vector2(2433, 1375)
+rotation = -0.967267
+scale = Vector2(1.3872361, 1.0070481)
+skew = 0.24268925
+
+[node name="obstacle6" parent="." unique_id=1753781682 instance=ExtResource("13_ymk4h")]
+position = Vector2(1357, -268.99997)
+rotation = -3.1415927
+scale = Vector2(1.321157, 1.0697061)
+skew = 0.24268925
+
+[node name="gambling_machine" parent="." unique_id=569111137 node_paths=PackedStringArray("block") instance=ExtResource("14_st48t")]
+position = Vector2(1006, 823)
+block = NodePath("StaticBody2D")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="gambling_machine" unique_id=1459265656]
+position = Vector2(363, -83)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gambling_machine/StaticBody2D" unique_id=388757124]
+position = Vector2(109, 235)
+shape = SubResource("RectangleShape2D_dfn7m")
